@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bethany Martin Games</title>
+<meta name="description" content="Bethany Martin, game designer and scripter in upstate New York. Gameplay, narrative and UI design on Red Dead Redemption II, High on Life, Life is Strange: Double Exposure and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the old resume as a site. White page, charcoal ink, bold caps
+   headings, "//" labels and timeline dots, with one dusty teal accent and a
+   touch of blush. */
+:root{
+  color-scheme: light;
+  --ink:#2b2a2e;        /* charcoal text */
+  --paper:#ffffff;
+  --band:#f3f7f8;       /* teal-biased off-white */
+  --teal:#7fb1c0;       /* the accent */
+  --teal-deep:#3d7d90;  /* accent for text and links */
+  --blush:#f0a79f;      /* small highlights only */
+  --muted:#6f6d75;
+  --line:#dfe6e8;
+  --display:"Rubik","Trebuchet MS",system-ui,sans-serif;
+  --body:"Exo 2","Segoe UI",system-ui,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.slashes{color:var(--teal);margin-right:.3em}
+
+/* header */
+.top{border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
+.top nav a{text-decoration:none;font-weight:600;padding:4px 0;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--teal)}
+.social{display:flex;gap:8px}
+.social a{font-weight:600;font-size:.85rem;text-decoration:none;background:var(--ink);color:#fff;border-radius:999px;padding:4px 14px}
+.social a:hover{background:var(--teal-deep)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.dots{display:none}
+.hero h1{font-size:clamp(2.8rem,8vw,5.5rem);font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.hero h1 span{color:var(--teal-deep)}
+.role{font:600 1.5rem/1.2 var(--body);margin:8px 0 20px}
+.hero p{max-width:34em;margin:0 0 8px;font-size:1.2rem;color:#46454b}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{font:700 .95rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border-radius:999px;cursor:pointer;display:inline-block;border:2px solid var(--ink)}
+.btn.a{background:var(--ink);color:#fff}
+.btn.b{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.portrait{position:relative;aspect-ratio:1;max-width:300px;width:100%;justify-self:center}
+.portrait .ph{position:absolute;inset:0;border-radius:50%;background:var(--teal);display:grid;place-items:center;font:800 4.5rem/1 var(--display);color:#fff;overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* now strip */
+.now{background:var(--teal);color:var(--ink)}
+.now .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding-top:15px;padding-bottom:15px}
+.now b{font:700 1.1rem/1.3 var(--display)}
+.pill{background:var(--ink);color:#fff;border-radius:999px;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px}
+
+section{padding:68px 0}
+.sec-h{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:30px}
+
+/* projects */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px}
+.game{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:16/9;background:var(--teal);color:var(--ink);display:grid;place-items:center;padding:18px;text-align:center;overflow:hidden;border-bottom:2px solid var(--ink)}
+.game:nth-child(even) .art{background:#d9e8ec}
+.art .t{position:relative;font:800 1.5rem/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.art img.key{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.secret .art{background:var(--ink);color:#fff}
+.secret .art .t::before{content:"// ";color:var(--blush)}
+.studio{position:absolute;left:12px;bottom:12px;z-index:2;width:50px;height:50px;border-radius:50%;background:#fff;border:2px solid var(--ink);overflow:hidden}
+.studio img{width:100%;height:100%;object-fit:cover}
+.gbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gbody h3{font-size:1.35rem;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:600;font-size:.98rem}
+.meta .at{color:var(--teal-deep)}
+.meta .when{color:var(--muted);font-style:italic;font-weight:400;font-variant-numeric:tabular-nums}
+.gbody ul{margin:8px 0 0;padding:0;list-style:none;color:#4c4b52}
+.gbody li{margin:4px 0;padding-left:1em;position:relative}
+.gbody li::before{content:"*";position:absolute;left:0;color:var(--teal-deep);font-weight:700}
+
+/* about */
+.about{background:var(--band)}
+.about .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:44px}
+.about p{max-width:36em;margin:0 0 14px;font-size:1.15rem}
+.info{list-style:none;margin:0;padding:0;display:grid;gap:16px;align-self:start}
+.info li{position:relative;padding-left:20px;border-left:3px solid var(--teal)}
+.info span{display:block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.info b{font-weight:600;font-size:1.1rem;overflow-wrap:anywhere}
+/* education as the resume's timeline */
+.edu{display:grid;gap:0;margin-top:30px;border-left:2px solid var(--ink);margin-left:6px}
+.edu div{position:relative;padding:0 0 22px 26px}
+.edu div:last-child{padding-bottom:0}
+.edu div::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.edu h3{font-size:1.2rem;font-weight:700}
+.edu small{color:var(--muted);font-weight:600}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
+.skill h3{font:600 1.15rem/1.2 var(--body);color:var(--teal-deep);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:600;font-size:.95rem}
+
+/* samples */
+.samples{background:var(--band)}
+.slist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.sample{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:20px}
+.sample:hover{border-color:var(--teal-deep);box-shadow:5px 5px 0 var(--teal)}
+.sample h3{font-size:1.2rem;font-weight:700}
+.sample .tags{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep)}
+.sample .go{margin-top:auto;font-weight:700}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px}
+.contact p{font-size:1.15rem;margin:0 0 12px}
+.contact .big{font:600 1.3rem/1.5 var(--body);color:var(--teal);overflow-wrap:anywhere}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:.9rem}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:0;border-radius:8px;padding:12px 14px;margin-top:4px}
+textarea{min-height:130px;resize:vertical}
+.contact .btn{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.contact .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+#form-status{min-height:1.5em;font-weight:600;color:var(--blush)}
+footer{background:var(--ink);color:#aeb4b8;font-size:.9rem;border-top:1px solid #47464c}
+footer .wrap{padding-top:18px;padding-bottom:18px}
+
+@media (max-width:800px){
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding-top:36px;padding-bottom:44px}
+  .portrait{max-width:200px;justify-self:start}
+  .top nav{margin-left:0}
+  section{padding:48px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- alignment pass: one left edge, one right edge, shared rows ---- */
+.sec-h{margin:0 0 28px}
+.logo img{height:26px;width:auto}
+.social{gap:4px;align-items:center}
+.social a{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;background:none;color:var(--ink)}
+.social a:hover{background:var(--band);color:var(--teal-deep)}
+.social svg{width:19px;height:19px;fill:currentColor}
+.social img{width:22px;height:22px}
+.portrait{justify-self:end}
+
+/* cards share row tracks, so titles, roles and bullets line up across a row */
+.games{grid-template-columns:repeat(3,1fr);gap:28px}
+.game{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
+.gbody{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:8px;padding:18px 20px 22px}
+.art,.game:nth-child(even) .art{background:#e4eef1}
+.secret .art{background:var(--ink)}
+.gbody h3{text-wrap:initial;align-self:start}
+.meta{display:block;font-size:.98rem}
+.meta p{margin:0}
+.meta .role{font-weight:700}
+.meta .where{font-weight:400}
+.meta .at{font-weight:600}
+.meta .when{font-style:normal}
+.gbody ul{margin:6px 0 0;align-self:start}
+.studio{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:14px}
+.art:has(img.key) .studio{left:12px;top:auto;bottom:12px;transform:none;width:48px;height:48px;border-radius:10px}
+.art:has(.studio) .t{display:none}
+
+/* about: two equal-weight columns, headings on one line */
+.about .wrap{grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.about .bio{max-width:34em;margin:0;font-size:1.15rem}
+.about .loc{margin:16px 0 0;font-weight:600;color:var(--teal-deep)}
+.edu{display:grid;gap:22px;margin:0;border:0}
+.edu div{padding:0}
+.edu div::before{content:none}
+.edu h3{font-size:1.15rem;font-weight:700}
+.edu p{margin:2px 0 0;font-size:1.05rem;max-width:none}
+.edu small{display:block;margin-top:2px;color:var(--muted);font-weight:400;font-size:.95rem;font-variant-numeric:tabular-nums}
+
+.skills{grid-template-columns:repeat(5,1fr);gap:28px}
+.slist{grid-template-columns:repeat(4,1fr);gap:28px}
+.sample{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:8px}
+.sample h3{text-wrap:initial}
+.sample .go{margin-top:8px}
+
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.clist li{display:flex;align-items:center;gap:14px;font:600 1.25rem/1.3 var(--body)}
+.clist svg{width:24px;height:24px;fill:var(--teal);flex:none}
+.clist a{text-decoration:none;overflow-wrap:anywhere}
+.clist a:hover{color:var(--teal)}
+
+@media (max-width:980px){
+  .games{grid-template-columns:repeat(2,1fr)}
+  .skills{grid-template-columns:repeat(3,1fr)}
+  .slist{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:800px){
+  .about .wrap{grid-template-columns:1fr;gap:40px}
+  .portrait{justify-self:start}
+}
+@media (max-width:620px){
+  .games,.slist{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+}
+
+/* second alignment pass */
+.games{grid-template-columns:repeat(4,1fr);gap:24px}
+.gbody{padding:16px 16px 20px}
+.gbody h3{font-size:1.2rem}
+.meta .role{font:700 .98rem/1.4 var(--body);margin:0;color:var(--ink)}
+.meta .at,.meta .when{display:block}
+.gbody ul{font-size:.95rem}
+.chips{display:block;font-size:1.02rem;line-height:1.6}
+.chips span{border:0;padding:0;font-weight:400;font-size:inherit}
+.chips span:not(:last-child)::after{content:", "}
+.skill h3{margin-bottom:4px}
+@media (max-width:1100px){.games{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.games{grid-template-columns:1fr}}
+
+/* logo sits beside the game title; the art panel only appears once key art exists */
+.art,.game:nth-child(even) .art,.secret .art{display:none}
+.art:has(img.key){display:block;padding:0;background:var(--band)}
+.ghead{display:flex;align-items:center;gap:12px;align-self:start}
+.ghead h3{align-self:center}
+.ghead .studio,.art:has(img.key) .studio{position:static;transform:none;flex:none;width:52px;height:52px;border-radius:10px;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.studio.blank{display:grid;place-items:center;background:var(--ink);color:var(--blush);font:800 1.2rem/1 var(--display)}
+.gbody{padding:18px 16px 20px;row-gap:12px}
+
+.slashes{display:none}
+.meta a.at{text-decoration:none;color:var(--teal-deep)}
+.meta a.at:hover{text-decoration:underline}
+
+/* socials live in the contact section */
+.crow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.contact .social{gap:10px}
+.contact .social a{width:44px;height:44px;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.contact .social a:hover{background:none;border-color:var(--teal);color:var(--teal)}
+.contact .social svg{width:20px;height:20px}
+.contact .social img{filter:invert(1)}
+.contact .wrap{display:block}
+.crow{align-items:center}
+
+/* avatar on the left of the hero */
+.hero .wrap{grid-template-columns:300px 1fr;gap:56px}
+.portrait{order:-1;justify-self:start;max-width:300px}
+@media (max-width:800px){.hero .wrap{grid-template-columns:1fr;gap:28px}.portrait{max-width:180px}}
+
+/* samples: title first, tags as a quiet footer line above the link */
+.sample .tags{align-self:end;margin-top:6px;color:var(--muted)}
+.sample .go{margin-top:0}
+
+/* ---- polish: motion, hover states, accents (0.3s ease-in-out, as on the Webflow site) ---- */
+::selection{background:var(--teal);color:var(--ink)}
+section,header{scroll-margin-top:76px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top nav a{position:relative;border:0;padding:6px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-in-out}
+.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+.logo img{transition:transform .3s ease-in-out}
+.logo:hover img{transform:rotate(-8deg) scale(1.08)}
+
+.hero{background:radial-gradient(520px 360px at 250px 55%,rgba(127,177,192,.28),transparent 70%),linear-gradient(180deg,#fff 0%,var(--band) 100%);border-bottom:2px solid var(--ink)}
+.portrait .ph{box-shadow:0 0 0 6px #fff,0 0 0 8px var(--ink),14px 14px 0 8px var(--teal);transition:transform .3s ease-in-out,box-shadow .3s ease-in-out}
+.portrait:hover .ph{transform:translate(-3px,-3px);box-shadow:0 0 0 6px #fff,0 0 0 8px var(--ink),20px 20px 0 8px var(--teal)}
+.btn{transition:background-color .3s ease-in-out,color .3s ease-in-out,border-color .3s ease-in-out,transform .3s ease-in-out,box-shadow .3s ease-in-out}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(43,42,46,.18)}
+.btn:active{transform:translateY(0);box-shadow:none}
+
+.sec-h{position:relative;padding-bottom:16px}
+.sec-h::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:6px;background:var(--teal)}
+
+.game,.sample{transition:transform .3s ease-in-out,box-shadow .3s ease-in-out}
+.game:hover,.sample:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--teal);border-color:var(--ink)}
+.ghead{padding-bottom:12px;border-bottom:2px solid var(--line)}
+.meta a.at{background:linear-gradient(var(--teal),var(--teal)) left bottom/0 2px no-repeat;transition:background-size .3s ease-in-out}
+.meta a.at:hover{text-decoration:none;background-size:100% 2px}
+.sample h3{color:var(--teal-deep)}
+.sample .go{display:inline-flex;gap:.4em;transition:gap .3s ease-in-out,color .3s ease-in-out}
+.sample:hover .go{gap:.8em;color:var(--teal-deep)}
+.skill{border-top:3px solid var(--ink);padding-top:14px;transition:border-color .3s ease-in-out}
+.skill:hover{border-color:var(--teal)}
+.edu div{padding-left:18px;border-left:3px solid var(--teal)}
+.about .loc{display:inline-block;padding:4px 14px;border:2px solid var(--teal-deep);border-radius:999px;font-size:.95rem}
+
+/* skills marquee, from the original site */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:18px 0}
+.track{display:flex;width:max-content;animation:slide 36s linear infinite}
+.track span{font:700 1.05rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:0 28px;display:inline-flex;align-items:center;gap:56px;white-space:nowrap}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.clist a,.contact .social a{transition:color .3s ease-in-out,border-color .3s ease-in-out,transform .3s ease-in-out}
+.contact .social a:hover{transform:translateY(-3px)}
+.contact{background:var(--ink) radial-gradient(600px 300px at 90% 120%,rgba(127,177,192,.22),transparent 70%)}
+
+/* scroll reveal: only for blocks below the fold, and only once JS says so */
+.pre{opacity:0;transform:translateY(18px)}
+.rev{transition:opacity .6s ease-out,transform .6s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .track{animation:none}
+  .pre{opacity:1;transform:none}
+  .rev,.game,.sample,.btn,.portrait .ph{transition:none}
+}
+
+/* card hover: medium speed, and a blue bar that draws under the title */
+.game,.sample{transition:transform .2s ease-out,box-shadow .2s ease-out}
+.game{position:relative}
+.ghead{position:relative}
+.ghead::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s ease-out}
+.game:hover .ghead::after,.game:focus-within .ghead::after{transform:scaleX(1)}
+/* whole card is the company link */
+.meta a.at::after{content:"";position:absolute;inset:0;border-radius:12px}
+.game:not(:has(a.at)):hover{transform:none;box-shadow:none}
+.game:not(:has(a.at)):hover .ghead::after{transform:scaleX(0)}
+
+/* skills: no bars */
+.skill,.skill:hover{border-top:0;padding-top:0}
+
+/* click the face: pixel speech bubble */
+.portrait{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.portrait:focus-visible{outline:none}
+.portrait:focus-visible .ph{outline:3px solid var(--teal-deep);outline-offset:12px}
+.bubble{position:absolute;left:82%;top:-2%;z-index:3;background:#fff;color:#000;font:400 22px/1 "Press Start 2P","Courier New",monospace;padding:14px 14px 10px 16px;box-shadow:0 -4px 0 0 #000,0 4px 0 0 #000,-4px 0 0 0 #000,4px 0 0 0 #000;transform:scale(0);transform-origin:0 100%;visibility:hidden;transition:transform .16s steps(4),visibility 0s .16s;pointer-events:none;user-select:none}
+.bubble.on{transform:scale(1);visibility:visible;transition:transform .16s steps(4),visibility 0s}
+.bubble::after{content:"";position:absolute;left:12px;top:100%;width:4px;height:4px;background:#fff;box-shadow:4px 0 0 #fff,-4px 4px 0 #000,0 4px 0 #fff,4px 4px 0 #000,-4px 8px 0 #000,0 8px 0 #000}
+@media (max-width:800px){.bubble{left:88%}}
+@media (prefers-reduced-motion:reduce){.game,.sample,.ghead::after,.bubble,.bubble.on{transition:none}}
+
+/* projects: the drawn bar under the title is the only blue bar */
+.game:hover{transform:translateY(-4px);box-shadow:0 14px 26px -14px rgba(43,42,46,.45)}
+.game:not(:has(a.at)):hover{transform:none;box-shadow:none}
+.meta a.at,.meta a.at:hover{background:none}
+
+/* Hi bubble shows while hovering the face */
+@media (hover:hover){
+  .portrait:hover .bubble{transform:scale(1);visibility:visible;transition:transform .16s steps(4),visibility 0s}
+}
+.portrait:focus-visible .bubble{transform:scale(1);visibility:visible;transition:transform .16s steps(4),visibility 0s}
+@media (prefers-reduced-motion:reduce){.portrait:hover .bubble,.portrait:focus-visible .bubble{transition:none}}
+
+/* faster nav underline */
+.top nav a::after{transition:transform .14s ease-out}
+@media (prefers-reduced-motion:reduce){.top nav a::after{transition:none}}
+
+/* the unlinked card gets the same hover as the rest */
+.game:not(:has(a.at)):hover{transform:translateY(-4px);box-shadow:0 14px 26px -14px rgba(43,42,46,.45)}
+.game:not(:has(a.at)):hover .ghead::after{transform:scaleX(1)}
+
+/* about: lead sentence, then two supporting lines */
+.about .bio{margin:0 0 12px}
+.about .bio.lead{font:600 1.4rem/1.35 var(--body);margin-bottom:16px}
+.about .loc{margin-top:8px}
+
+/* hero copy: three lines, the last one leads into the buttons */
+.hero p.h-lead{font-size:1.25rem;color:var(--ink);margin-bottom:10px}
+.hero p.h-line{margin-bottom:2px}
+.hero p.h-cta{font-weight:600;color:var(--teal-deep);margin-bottom:0}
+</style>
+</head>
+<body>
+
+<header class="top" id="home">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="BKM Games, home">
+      <img src="images/logo-controller.webp" alt="">
+      BKM Games
+    </a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#samples">Work Samples</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="dots" aria-hidden="true"></div>
+    <div>
+      <h1>Bethany <span>Martin</span></h1>
+      <div class="role">Game Designer &amp; Scripter</div>
+      <p class="h-lead">Hi, I'm a multidisciplinary game developer living in upstate New York.</p>
+      <p class="h-line">I'm open to new opportunities.</p>
+      <p class="h-cta">Let's make something together.</p>
+      <div class="btns">
+        <a class="btn a" href="#projects">See my games</a>
+        <a class="btn b" href="BethanyMartin_Resume.pdf">Download CV</a>
+      </div>
+    </div>
+    <div class="portrait" id="face" role="button" tabindex="0" aria-label="Say hi">
+      <div class="ph">BM<img src="images/bethany.jpg" alt="Bethany Martin" onerror="this.remove()"></div>
+      <span class="bubble" id="bubble" role="status">Hi</span>
+    </div>
+  </div>
+</div>
+
+
+<main>
+<section id="projects">
+  <div class="wrap">
+    <h2 class="sec-h">Game Projects</h2>
+    <div class="games">
+
+      <article class="game secret">
+        <div class="art"><span class="t">Unannounced Title</span></div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio blank" aria-hidden="true">//</span><h3>Unannounced Game</h3></div>
+          <div class="meta"><p class="role">Game Developer</p><p class="where"><span class="at">@Kangy Roo Creative</span><span class="when">May 2026 – Current</span></p></div>
+          <ul>
+            <li>Game design, UI/UX and narrative design for Steam and console</li>
+            <li>Design documentation</li>
+            <li>Project management and directing external contractors</li>
+            <li>Integrating AI toolsets into the workflow</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">Cardamom</span>
+          <img class="key" src="images/keyart-cardamom.jpg" alt="Cardamom key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-box-of-black-spiders.webp" alt="Box of Black Spiders" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>Cardamom</h3></div>
+          <div class="meta"><p class="role">Lead Developer</p><p class="where"><a class="at" href="https://store.steampowered.com/app/3940880/Cardamom_A_Musical_Visual_Novel/">@Box of Black Spiders</a><span class="when">Mar 2023 – Oct 2025</span></p></div>
+          <ul>
+            <li>Designed gameplay and wrote narrative</li>
+            <li>Implemented in-game systems</li>
+            <li>Created art and animation</li>
+            <li>Built a custom tool on Unity's Mecanim for 2D character animation blending</li>
+            <li>Built Unity and Wwise integrations for event-driven audio</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">Life is Strange:<br>Double Exposure</span>
+          <img class="key" src="images/keyart-life-is-strange.jpg" alt="Life is Strange: Double Exposure key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-deck-nine.webp" alt="Deck Nine Games" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>Life is Strange:<br>Double Exposure</h3></div>
+          <div class="meta"><p class="role">Game Designer</p><p class="where"><a class="at" href="https://deckninegames.com/">@Deck Nine Games</a><span class="when">Feb 2021 – May 2022</span></p></div>
+          <ul>
+            <li>Designed and prototyped features</li>
+            <li>Partnered with Square Enix on gameplay UI</li>
+            <li>Created visual mockups for UI</li>
+            <li>Ran interdisciplinary strike teams for level design</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">The Expanse:<br>A Telltale Series</span>
+          <img class="key" src="images/keyart-the-expanse.jpg" alt="The Expanse: A Telltale Series key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-deck-nine.webp" alt="Deck Nine Games" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>The Expanse:<br>A Telltale Series</h3></div>
+          <div class="meta"><p class="role">Game Design</p><p class="where"><a class="at" href="https://deckninegames.com/">@Deck Nine Games</a><span class="when">Sep 2021 – May 2022</span></p></div>
+          <ul>
+            <li>Designed gameplay and systems</li>
+            <li>Implemented gameplay UI in C++ and Blueprints</li>
+            <li>Supported cinematics</li>
+            <li>Implemented and tested gameplay</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">High on Life</span>
+          <img class="key" src="images/keyart-high-on-life.jpg" alt="High on Life key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-squanch.webp" alt="Squanch Games" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>High on Life</h3></div>
+          <div class="meta"><p class="role">Narrative Designer</p><p class="where"><a class="at" href="https://squanchgames.com/">@Squanch Games</a><span class="when">Dec 2019 – Jan 2021</span></p></div>
+          <ul>
+            <li>Built a hierarchical dialogue system for contextual responses to game and story events</li>
+            <li>Wrote first-pass scripts</li>
+            <li>Implemented narrative missions and reactive character AI for interactive cutscenes</li>
+            <li>Onboarded designers onto proprietary narrative tools</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">Next Stop Nowhere</span>
+          <img class="key" src="images/keyart-next-stop-nowhere.jpg" alt="Next Stop Nowhere key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-well-told.webp" alt="Well Told" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>Next Stop Nowhere</h3></div>
+          <div class="meta"><p class="role">Narrative Design</p><p class="where"><a class="at" href="https://www.welltold.games/">@Well Told</a><span class="when">Jun 2019 – Dec 2019</span></p></div>
+          <ul>
+            <li>Designed story systems</li>
+            <li>Level and camera design</li>
+            <li>Added visual polish to cutscenes</li>
+            <li>Wrote first-pass lines for new beats</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">Red Dead Redemption II</span>
+          <img class="key" src="images/keyart-red-dead-redemption-2.jpg" alt="Red Dead Redemption II key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-rockstar.webp" alt="Rockstar Games" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>Red Dead<br>Redemption II</h3></div>
+          <div class="meta"><p class="role">Gameplay Scripter</p><p class="where"><a class="at" href="https://www.rockstargames.com/">@Rockstar Games</a><span class="when">Oct 2017 – May 2019</span></p></div>
+          <ul>
+            <li>Owned gameplay systems including inventory, barber and drunkenness</li>
+            <li>Designed and scripted multiplayer missions from concept to polish</li>
+            <li>Authored missions within the world</li>
+            <li>Bridged design, art and engineering teams</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="art"><span class="t">Cartoon Network<br>Journeys VR</span>
+          <img class="key" src="images/keyart-cn-journeys-vr.jpg" alt="Cartoon Network Journeys VR key art" onerror="this.remove()">
+        </div>
+        <div class="gbody">
+          <div class="ghead"><span class="studio"><img src="images/logo-cartoon-network.webp" alt="Cartoon Network" onerror="this.parentNode.classList.add('blank');this.remove()"></span><h3>Cartoon Network<br>Journeys VR</h3></div>
+          <div class="meta"><p class="role">Design Lead</p><p class="where"><a class="at" href="https://store.steampowered.com/app/1063530/Cartoon_Network_Journeys_VR/">@Cartoon Network</a><span class="when">Sep 2017 – Oct 2017</span></p></div>
+          <ul>
+            <li>Managed a team of creatives</li>
+            <li>Taught Unity tools</li>
+            <li>Implemented functionality</li>
+            <li>Consulted on the finished product</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="sec-h">About</h2>
+      <p class="bio lead">I'm Bethany Martin, a game designer with over 10 years of experience in the games space.</p>
+      <p class="bio">I've held various roles: gameplay designer, narrative designer, technical designer.</p>
+      <p class="bio">I'm looking for work that leverages my creative expertise and technical knowledge.</p>
+      <p class="loc">Based in upstate New York</p>
+    </div>
+    <div>
+      <h2 class="sec-h">Education</h2>
+      <div class="edu">
+        <div><h3>MFA, Interactive Media Design and Games</h3><p>University of Southern California</p><small>2014 – 2017</small></div>
+        <div><h3>BFA, Fine Art</h3><p>SUNY Albany</p><small>2009 – 2012</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="sec-h">Skills</h2>
+    <div class="skills">
+      <div class="skill"><h3>Design</h3><div class="chips"><span>Game</span><span>Narrative</span><span>Systems</span><span>UI/UX</span></div></div>
+      <div class="skill"><h3>Languages</h3><div class="chips"><span>C#</span><span>Blueprints</span><span>Python</span></div></div>
+      <div class="skill"><h3>Programs</h3><div class="chips"><span>Unity</span><span>Unreal</span><span>Wwise</span><span>Maya</span><span>Photoshop</span><span>Claude</span></div></div>
+      <div class="skill"><h3>3D Art</h3><div class="chips"><span>Materials</span><span>Particles</span><span>Modeling</span><span>Animation</span></div></div>
+      <div class="skill"><h3>Software Dev</h3><div class="chips"><span>Jira</span><span>Agile</span><span>Scrum</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>2D Art</span><span>Tabletop</span><span>Game Design</span><span>Scripting</span><span>Narrative</span><span>UI Design</span><span>Animation</span><span>EFX and Polish</span><span>2D Art</span><span>Tabletop</span><span>Game Design</span><span>Scripting</span><span>Narrative</span><span>UI Design</span><span>Animation</span><span>EFX and Polish</span><span>2D Art</span><span>Tabletop</span><span>Game Design</span><span>Scripting</span><span>Narrative</span><span>UI Design</span><span>Animation</span><span>EFX and Polish</span><span>2D Art</span><span>Tabletop</span><span>Game Design</span><span>Scripting</span><span>Narrative</span><span>UI Design</span><span>Animation</span><span>EFX and Polish</span></div></div>
+
+<section class="samples" id="samples">
+  <div class="wrap">
+    <h2 class="sec-h">Writing &amp; Design Samples</h2>
+    <div class="slist">
+      <a class="sample" href="https://docs.google.com/document/d/1gzbjQb2AsYYY2Y0zPrjzkC-ffXsVG_l-sIgczWuxAYI/edit?usp=drive_link">
+        <h3>Cardamom:<br>GR1 GotoBed</h3>
+        <span>A finished, implemented scene. I wrote the script, then built all of its functionality in Naninovel.</span>
+        <span class="tags">Game Writing · Implementation</span>
+        <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
+      </a>
+      <a class="sample" href="https://drive.google.com/file/d/1rdp8EcVcGj_tfClCHy4zS7U3tMcDmbaf/view?usp=drive_link">
+        <h3>High on Life:<br>First Pass</h3>
+        <span>A first-pass script from my time as a Narrative Designer, showing pacing and dialogue length per interaction.</span>
+        <span class="tags">Narrative Design · Game Writing</span>
+        <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
+      </a>
+      <a class="sample" href="https://drive.google.com/file/d/19HJ2eQ79L2r_Omig25PxKQqRxYfXu5hX/view?usp=drive_link">
+        <h3>The Mule:<br>Action Sequence</h3>
+        <span>Storytelling, interactions and fail-state responses for a sequence built on puzzle solving, stealth and ingenuity.</span>
+        <span class="tags">Gameplay Design · Game Writing</span>
+        <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
+      </a>
+      <a class="sample" href="https://docs.google.com/document/d/11BUEgoUob5JMt6NyqkOeEcbv1X_ViTzs38ohF5lqyAw/edit?usp=drive_link">
+        <h3>Shabby Chic:<br>Excerpt</h3>
+        <span>Short prose set on a terrible, ominous date in Hollywood.</span>
+        <span class="tags">Prose Writing</span>
+        <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="sec-h">Contact</h2>
+    <div class="crow">
+    <ul class="clist">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5C4.00544 5 3.05161 5.39509 2.34835 6.09835C1.64509 6.80161 1.25 7.75544 1.25 8.75V16.25H8.75V8.75C8.75 7.75544 8.35491 6.80161 7.65165 6.09835C6.94839 5.39509 5.99456 5 5 5ZM5 3.75H15C16.3261 3.75 17.5979 4.27678 18.5355 5.21447C19.4732 6.15215 20 7.42392 20 8.75V16.25C20 16.5815 19.8683 16.8995 19.6339 17.1339C19.3995 17.3683 19.0815 17.5 18.75 17.5H1.25C0.918479 17.5 0.600537 17.3683 0.366117 17.1339C0.131696 16.8995 0 16.5815 0 16.25V8.75C0 7.42392 0.526784 6.15215 1.46447 5.21447C2.40215 4.27678 3.67392 3.75 5 3.75ZM8.3075 5C8.8401 5.46872 9.26658 6.04568 9.55844 6.69235C9.8503 7.33902 10.0008 8.04052 10 8.75V16.25H18.75V8.75C18.75 7.75544 18.3549 6.80161 17.6517 6.09835C16.9484 5.39509 15.9946 5 15 5H8.3075Z"/><path d="M14.7413 10.625H11.25V9.375H17.5C17.6658 9.375 17.8247 9.44085 17.9419 9.55806C18.0592 9.67527 18.125 9.83424 18.125 10V11.25C18.125 11.4158 18.0592 11.5747 17.9419 11.6919C17.8247 11.8092 17.6658 11.875 17.5 11.875H16.25C16.1679 11.8751 16.0865 11.8591 16.0106 11.8278C15.9347 11.7965 15.8656 11.7505 15.8075 11.6925L14.7413 10.625ZM6.25 8.75C6.25 9.44 5.69 8.75 5 8.75C4.31 8.75 3.75 9.44 3.75 8.75C3.75 8.41848 3.8817 8.10054 4.11612 7.86612C4.35054 7.6317 4.66848 7.5 5 7.5C5.33152 7.5 5.64946 7.6317 5.88388 7.86612C6.1183 8.10054 6.25 8.41848 6.25 8.75Z"/></svg><a href="mailto:bkmart87@gmail.com">bkmart87@gmail.com</a></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5676 1.66006C4.49381 1.56514 4.40066 1.487 4.29435 1.43084C4.18804 1.37469 4.071 1.34179 3.951 1.33434C3.831 1.32689 3.71078 1.34506 3.59835 1.38764C3.48591 1.43023 3.38381 1.49624 3.29885 1.58131L2.00635 2.87506C1.4026 3.48006 1.1801 4.33631 1.44385 5.08756C2.53852 8.19705 4.31922 11.0202 6.65385 13.3476C8.98126 15.6822 11.8044 17.4628 14.9139 18.5576C15.6651 18.8213 16.5214 18.5988 17.1264 17.9951L18.4189 16.7026C18.5039 16.6176 18.5699 16.5155 18.6125 16.4031C18.6551 16.2906 18.6733 16.1704 18.6658 16.0504C18.6584 15.9304 18.6255 15.8134 18.5693 15.7071C18.5132 15.6007 18.435 15.5076 18.3401 15.4338L15.4564 13.1913C15.3549 13.1127 15.237 13.0581 15.1114 13.0316C14.9858 13.0052 14.8559 13.0077 14.7314 13.0388L11.9939 13.7226C11.6285 13.8139 11.2456 13.809 10.8827 13.7085C10.5197 13.608 10.1889 13.4151 9.9226 13.1488L6.8526 10.0776C6.58606 9.81136 6.39301 9.48067 6.29224 9.11769C6.19148 8.75471 6.18643 8.37182 6.2776 8.00631L6.9626 5.26881C6.99373 5.14431 6.99619 5.01436 6.96977 4.88877C6.94335 4.76318 6.88876 4.64523 6.8101 4.54381L4.5676 1.66006ZM2.3551 0.638814C2.57384 0.42 2.83664 0.250227 3.12602 0.140765C3.41541 0.0313037 3.72478 -0.0153405 4.03358 0.00392987C4.34238 0.0232002 4.64354 0.107944 4.91708 0.252534C5.19061 0.397125 5.43026 0.598253 5.6201 0.842564L7.8626 3.72506C8.27385 4.25381 8.41885 4.94256 8.25635 5.59256L7.5726 8.33006C7.53725 8.47185 7.53916 8.62037 7.57814 8.7612C7.61713 8.90203 7.69187 9.03039 7.7951 9.13381L10.8664 12.2051C10.9699 12.3085 11.0985 12.3834 11.2395 12.4224C11.3806 12.4614 11.5294 12.4631 11.6714 12.4276L14.4076 11.7438C14.7284 11.6636 15.0632 11.6574 15.3867 11.7256C15.7102 11.7938 16.014 11.9347 16.2751 12.1376L19.1576 14.3801C20.1939 15.1863 20.2889 16.7176 19.3614 17.6438L18.0689 18.9363C17.1439 19.8613 15.7614 20.2676 14.4726 19.8138C11.1741 18.6532 8.17919 16.7649 5.7101 14.2888C3.23421 11.8201 1.34586 8.82564 0.1851 5.52756C-0.2674 4.24006 0.13885 2.85631 1.06385 1.93131L2.35635 0.638814H2.3551Z"/></svg><a href="tel:+15183396993">518-339-6993</a></li>
+    </ul>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/bethanymartins/" aria-label="LinkedIn"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4.92457 22H0.363401V7.31173H4.92457V22ZM2.64153 5.30811C1.18302 5.30811 0 4.10005 0 2.64153C1.04394e-08 1.94095 0.278303 1.26907 0.773687 0.773687C1.26907 0.278303 1.94095 0 2.64153 0C3.34211 0 4.01399 0.278303 4.50938 0.773687C5.00476 1.26907 5.28306 1.94095 5.28306 2.64153C5.28306 4.10005 4.09956 5.30811 2.64153 5.30811ZM21.9956 22H17.4442V14.8498C17.4442 13.1458 17.4099 10.9605 15.0728 10.9605C12.7014 10.9605 12.338 12.8118 12.338 14.7271V22H7.78169V7.31173H12.1563V9.31534H12.2201C12.829 8.1613 14.3165 6.94341 16.5357 6.94341C21.1519 6.94341 22.0005 9.98321 22.0005 13.9315V22H21.9956Z"/></svg></a>
+      <a href="https://www.mobygames.com/person/284790/bethany-martin/" aria-label="MobyGames"><img src="images/icon-mobygames.webp" alt=""></a>
+      <a href="https://x.com/rhymeswithlich" aria-label="X"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M17.9777 12.8879L28.9057 0.184998H26.3161L16.8273 11.2148L9.24865 0.184998H0.507538L11.968 16.864L0.507538 30.185H3.09728L13.1177 18.5372L21.1213 30.185H29.8625L17.9771 12.8879H17.9777ZM14.4307 17.0109L13.2695 15.3501L4.0304 2.13451H8.00809L15.4642 12.7999L16.6253 14.4608L26.3174 28.3241H22.3397L14.4307 17.0116V17.0109Z"/></svg></a>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Bethany Martin. Game titles and logos belong to their owners.</div></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+(function(){
+  var face=document.getElementById('face'), b=document.getElementById('bubble'), t;
+  if(!face||!b) return;
+  var hi=function(){ b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(t); t=setTimeout(function(){b.classList.remove('on');},2200); };
+  face.addEventListener('click',hi);
+  face.addEventListener('mouseleave',function(){clearTimeout(t);b.classList.remove('on');});
+  face.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();hi();} });
+})();
+
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.sec-h,.game,.sample,.skill,.about .bio,.about .loc,.edu div,.crow');
+  var vh=window.innerHeight, pending=[];
+  els.forEach(function(el,i){
+    if(el.getBoundingClientRect().top>vh*0.92){el.classList.add('pre','rev');el.style.transitionDelay=(i%4*70)+'ms';pending.push(el);}
+  });
+  var show=function(el){el.classList.remove('pre');};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+  pending.forEach(function(el){io.observe(el);});
+  addEventListener('hashchange',function(){pending.forEach(show);});
+})();
+</script>
+</body>
+</html>
