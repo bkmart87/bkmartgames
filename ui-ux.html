@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bethany Martin, Game UI/UX Designer</title>
+<meta name="description" content="Bethany Martin, game UI/UX designer. User flows and specs, UI art and animation, and implementation in Unity and Unreal, on games from Red Dead Redemption 2 to Life is Strange: Double Exposure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same look as the main page: white paper, charcoal ink, dusty teal accent,
+   2px ink borders, rounded cards, Rubik caps headings over Exo 2. */
+:root{
+  color-scheme: light;
+  --ink:#2b2a2e;
+  --paper:#ffffff;
+  --band:#f3f7f8;
+  --teal:#7fb1c0;
+  --teal-deep:#3d7d90;
+  --blush:#f0a79f;
+  --muted:#6f6d75;
+  --line:#dfe6e8;
+  --display:"Rubik","Trebuchet MS",system-ui,sans-serif;
+  --body:"Exo 2","Segoe UI",system-ui,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
+::selection{background:var(--teal);color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section,header{scroll-margin-top:76px}
+section{padding:68px 0}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.logo img{height:26px;width:auto;transition:transform .3s ease-in-out}
+.logo:hover img{transform:rotate(-8deg) scale(1.08)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
+.top nav a{position:relative;text-decoration:none;font-weight:600;padding:6px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .14s ease-out}
+.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--band) 100%);border-bottom:2px solid var(--ink)}
+.hero .wrap{padding-top:56px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.hero h1 span{color:var(--teal-deep)}
+.role{font:600 1.5rem/1.2 var(--body);margin:8px 0 20px}
+.hero .lead{max-width:36em;font-size:1.3rem;font-weight:600;margin-bottom:8px}
+.hero .sub{max-width:36em;font-size:1.15rem;color:#46454b}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{font:700 .95rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border-radius:999px;display:inline-block;border:2px solid var(--ink);transition:background-color .3s ease-in-out,color .3s ease-in-out,border-color .3s ease-in-out,transform .3s ease-in-out,box-shadow .3s ease-in-out}
+.btn.a{background:var(--ink);color:#fff}
+.btn.b{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 rgba(43,42,46,.18)}
+
+/* section heading with the teal bar */
+.sec-h{position:relative;font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin:0 0 14px;padding-bottom:16px}
+.sec-h::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:6px;background:var(--teal)}
+.sec-intro{max-width:40em;font-size:1.15rem;margin-bottom:30px;color:#46454b}
+
+/* media frames; a .slot is an empty frame that names the sample it waits for */
+.media{aspect-ratio:16/9;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--band)}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.slot{display:grid;place-content:center;gap:6px;padding:20px;text-align:center;border:2px dashed var(--teal-deep);background:repeating-linear-gradient(135deg,var(--band) 0 14px,#fff 14px 28px)}
+.slot b{font:700 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+.slot span{font-weight:600;max-width:30em}
+.fill{background:#fdeeec;border-radius:4px;padding:0 4px;font-style:italic}
+
+/* reel */
+.reel{background:var(--ink);color:#fff}
+.reel .sec-h::after{background:var(--teal)}
+.reel .sec-intro{color:#d5d9dc}
+.reel .slot{border-color:var(--teal);background:repeating-linear-gradient(135deg,#34333a 0 14px,#2b2a2e 14px 28px);color:#fff}
+.reel .slot b{color:var(--teal)}
+
+/* case studies */
+.case{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start;padding:40px 0;border-top:2px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:10px}
+.case:nth-of-type(even) .media{order:2}
+.chead h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.cmeta{margin:8px 0 14px;font-weight:600}
+.cmeta .at{color:var(--teal-deep)}
+.cmeta .when{color:var(--muted);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-weight:600;font-size:.88rem}
+.beats{display:grid;gap:14px}
+.beat h4{font:700 .8rem/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:3px}
+.credit{margin-top:16px;font-size:.92rem;color:var(--muted)}
+
+/* NDA card */
+.nda{margin-top:12px;border:2px solid var(--ink);border-radius:14px;padding:26px 28px;background:var(--ink);color:#fff;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+.nda h3{font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.nda h3::before{content:"// ";color:var(--blush)}
+.nda .cmeta .at{color:var(--teal)}
+.nda .cmeta .when{color:#aeb4b8}
+.nda ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.nda li{padding-left:1em;position:relative}
+.nda li::before{content:"*";position:absolute;left:0;color:var(--teal);font-weight:700}
+.nda .note{margin-top:14px;color:#aeb4b8;font-size:.95rem}
+
+/* supporting samples */
+.more{background:var(--band)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{display:grid;grid-template-rows:auto auto 1fr;gap:10px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:18px;transition:transform .2s ease-out,box-shadow .2s ease-out}
+.card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--teal)}
+.card .media{aspect-ratio:4/3;border-radius:10px}
+.card h3{font-size:1.15rem;font-weight:700;color:var(--teal-deep)}
+.card p{font-size:.98rem;color:#4c4b52}
+
+/* contact */
+.contact{background:var(--ink) radial-gradient(600px 300px at 90% 120%,rgba(127,177,192,.22),transparent 70%);color:#fff}
+.contact p{font-size:1.15rem;margin-bottom:18px;max-width:34em}
+.contact .btn{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.contact .btn.b{background:transparent;border-color:#fff;color:#fff}
+.contact .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#aeb4b8;font-size:.9rem;border-top:1px solid #47464c}
+footer .wrap{padding-top:18px;padding-bottom:18px}
+
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:800px){
+  section{padding:48px 0}
+  .top nav{margin-left:0}
+  .case,.nda{grid-template-columns:1fr;gap:22px}
+  .case:nth-of-type(even) .media{order:0}
+}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.card,.logo img,.top nav a::after{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top" id="home">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="BKM Games, main page">
+      <img src="images/logo-controller.webp" alt="">
+      BKM Games
+    </a>
+    <nav aria-label="Sections">
+      <a href="#reel">UI Reel</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#samples">Samples</a>
+      <a href="#contact">Contact</a>
+      <a href="index.html">All Work</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Bethany <span>Martin</span></h1>
+    <div class="role">Game UI/UX Designer</div>
+    <p class="lead">I own game UI end to end, from user flows and specs through art, animation and implementation in Unity and Unreal.</p>
+    <p class="sub">14 years on games from Red Dead Redemption 2 to Life is Strange: Double Exposure.</p>
+    <div class="btns">
+      <a class="btn a" href="#reel">See my UI work</a>
+      <a class="btn b" href="BethanyMartin_Resume_UIUX.pdf">Download UI/UX résumé</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="reel" id="reel">
+  <div class="wrap">
+    <h2 class="sec-h">UI Reel</h2>
+    <p class="sec-intro">Shipped UI in motion, with what I did on each shot.</p>
+    <div class="media slot"><b>Sample slot</b><span>A 60 to 90 second reel of shipped UI, each clip captioned with your role</span></div>
+  </div>
+</section>
+
+<section id="case-studies">
+  <div class="wrap">
+    <h2 class="sec-h">Case Studies</h2>
+    <p class="sec-intro">Each one starts with the player problem, then shows what I designed and built, and what changed.</p>
+
+    <article class="case">
+      <div class="media slot"><b>Sample slot</b><span>Cardamom UI in motion: the status screen and menus, as a short video or GIF</span></div>
+      <div>
+        <div class="chead"><h3>Cardamom</h3></div>
+        <p class="cmeta">Lead Developer <span class="at">@Box of Black Spiders</span> <span class="when">2023 – 2025</span></p>
+        <div class="tags"><span>Unity</span><span>C#</span><span>UI art</span><span>Animation</span><span>Shipped on Steam</span></div>
+        <div class="beats">
+          <div class="beat"><h4>The problem</h4><p>Playtesters couldn't keep track of their relationship choices.</p></div>
+          <div class="beat"><h4>What I did</h4><p>I designed, drew, animated and implemented every screen and UI component in Unity, and added a status screen for relationship choices.</p></div>
+          <div class="beat"><h4>The result</h4><p><span class="fill">What the next playtest showed once the status screen went in.</span></p></div>
+        </div>
+        <p class="credit"><span class="fill">Credits: who else worked on the UI, if anyone.</span></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="media slot"><b>Sample slot</b><span>The Expanse compass in game: video, plus an early mockup beside the final</span></div>
+      <div>
+        <div class="chead"><h3>The Expanse: A Telltale Series</h3></div>
+        <p class="cmeta">Gameplay Designer <span class="at">@Deck Nine Games</span> <span class="when">2021 – 2022</span></p>
+        <div class="tags"><span>Unreal</span><span>C++</span><span>Blueprints</span><span>Gameplay UI</span></div>
+        <div class="beats">
+          <div class="beat"><h4>The problem</h4><p>Playtesters kept getting lost aboard the ship.</p></div>
+          <div class="beat"><h4>What I did</h4><p>I designed a spline-based compass and implemented the gameplay UI in C++ and Blueprints.</p></div>
+          <div class="beat"><h4>The result</h4><p>Playtesters stopped getting lost.</p></div>
+        </div>
+        <p class="credit"><span class="fill">Credits: UI art and engineering partners.</span></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="media slot"><b>Sample slot</b><span>Life is Strange: Double Exposure menu flow: a flowchart beside shipped screens</span></div>
+      <div>
+        <div class="chead"><h3>Life is Strange: Double Exposure</h3></div>
+        <p class="cmeta">Gameplay Designer <span class="at">@Deck Nine Games</span>, with Square Enix <span class="when">2021 – 2022</span></p>
+        <div class="tags"><span>Menus</span><span>Gameplay UI</span><span>User flows</span><span>Mockups</span></div>
+        <div class="beats">
+          <div class="beat"><h4>The problem</h4><p><span class="fill">The design problem the menus had to solve.</span></p></div>
+          <div class="beat"><h4>What I did</h4><p>I designed menus and gameplay UI with Square Enix, made the visual mockups, and documented the user flow for every screen.</p></div>
+          <div class="beat"><h4>The result</h4><p><span class="fill">What shipped, and what changed along the way.</span></p></div>
+        </div>
+        <p class="credit"><span class="fill">Credits: Square Enix UI team and Deck Nine partners.</span></p>
+      </div>
+    </article>
+
+    <div class="nda">
+      <div>
+        <h3>Unannounced Game</h3>
+        <p class="cmeta">Game Developer <span class="at">@Kangy Roo Creative</span> <span class="when">2026 – now</span></p>
+        <div class="tags"><span>Steam</span><span>Console</span><span>UX flow</span><span>UI spec</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Authored the UX flow and a screen-by-screen UI and functionality spec</li>
+          <li>Wrote the gameplay UI spec</li>
+          <li>Set up a staged UI art process that uses AI-generated concepts to speed up approvals</li>
+        </ul>
+        <p class="note">This work is under NDA, so I can't show it yet. I'm glad to talk through the process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="more" id="samples">
+  <div class="wrap">
+    <h2 class="sec-h">More Samples</h2>
+    <p class="sec-intro">The pieces behind the screens: flows, specs, art and the build.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="media slot"><b>Sample slot</b><span>Flowchart and a spec page</span></div>
+        <h3>Flows and specs</h3>
+        <p>A screen-network flowchart and an excerpt of a UI behavior spec.</p>
+      </div>
+      <div class="card">
+        <div class="media slot"><b>Sample slot</b><span>Engine breakdown</span></div>
+        <h3>Built in engine</h3>
+        <p>How a screen is put together in Unity or Unreal, from mockup to working UI.</p>
+      </div>
+      <div class="card">
+        <div class="media slot"><b>Sample slot</b><span>Icons and style sheet</span></div>
+        <h3>Visual system</h3>
+        <p>Icon sets, type, color and component rules.</p>
+      </div>
+      <div class="card">
+        <div class="media slot"><b>Sample slot</b><span>Settings and controller states</span></div>
+        <h3>Options and access</h3>
+        <p>Settings, accessibility options and controller focus states.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="sec-h">Contact</h2>
+    <p>I'm open to UI/UX roles, on site or remote, and to relocating.</p>
+    <div class="btns">
+      <a class="btn a" href="index.html#contact">Get in touch</a>
+      <a class="btn b" href="https://www.linkedin.com/in/bethanymartins/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="yr">2026</span> Bethany Martin. Game titles and logos belong to their owners.</div></footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
