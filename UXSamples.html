@@ -183,6 +183,17 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
   html{scroll-behavior:auto}
   .btn,.card,.logo img,.top nav a::after{transition:none}
 }
+.dv{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;background:rgba(20,20,24,.92);visibility:hidden;opacity:0;transition:opacity .3s ease-out,visibility 0s linear .3s}
+.dv.open{visibility:visible;opacity:1;transition:opacity .3s ease-out}
+.dv .panel{display:grid;grid-template-rows:auto 1fr;width:min(1000px,100%);height:min(88vh,100%);background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dv.open .panel{transform:none}
+.dv .bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:2px solid var(--ink)}
+.dv .bar b{font-family:var(--display);font-size:1.05rem;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv .bar a,.dv .bar button{font:700 .92rem/1 var(--body);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.dv .bar a:hover,.dv .bar button:hover,.dv .bar a:focus-visible,.dv .bar button:focus-visible{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;outline:none}
+.dv iframe{width:100%;height:100%;border:0;background:#f3f3f3}
+@media (max-width:620px){.dv{padding:8px}.dv .panel{height:94vh}.dv .bar{padding:8px}.dv .bar .ext{display:none}}
+@media (prefers-reduced-motion:reduce){.dv,.dv.open,.dv .panel{transition:none}}
 </style>
 </head>
 <body>
@@ -207,7 +218,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     <p class="lead">I own game UI end to end, from user flows and specs through art, animation and implementation in Unity and Unreal.</p>
     <p class="sub">14 years on games from Red Dead Redemption 2 to Life is Strange: Double Exposure.</p>
     <div class="btns">
-      <a class="btn a" href="BethanyMartin_Resume_UIUX.pdf">Download UI/UX resume</a>
+      <a class="btn a" data-doc="Bethany Martin, UI/UX resume" href="BethanyMartin_Resume_UIUX.pdf">View UI/UX resume</a>
     </div>
   </div>
 </div>
@@ -408,5 +419,42 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 })();
 </script>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<div class="dv" id="dv" role="dialog" aria-modal="true" aria-labelledby="dv-title">
+  <div class="panel">
+    <div class="bar"><b id="dv-title"></b><a id="dv-dl" download>Download</a><a id="dv-ext" class="ext" target="_blank" rel="noopener">Open in new tab</a><button id="dv-close" type="button" aria-label="Close">&#x2715;</button></div>
+    <iframe id="dv-frame" title="Document viewer" loading="lazy"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var dv=document.getElementById('dv'),fr=document.getElementById('dv-frame'),tl=document.getElementById('dv-title'),dl=document.getElementById('dv-dl'),ext=document.getElementById('dv-ext'),last=null;
+  function embed(h){
+    var m=/^https:\/\/docs\.google\.com\/document\/d\/([\w-]+)/.exec(h);if(m)return 'https://docs.google.com/document/d/'+m[1]+'/preview';
+    m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(h);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+    return h;
+  }
+  function open(a){
+    var h=a.href,pdf=/\.pdf$/i.test(a.getAttribute('href'));
+    last=a;tl.textContent=a.getAttribute('data-doc')||'';fr.src=pdf?h+'#view=FitH':embed(h);ext.href=h;
+    dl.hidden=!pdf;if(pdf)dl.href=h;
+    dv.classList.add('open');document.body.style.overflow='hidden';document.getElementById('dv-close').focus();
+  }
+  function close(){
+    dv.classList.remove('open');document.body.style.overflow='';
+    setTimeout(function(){if(!dv.classList.contains('open'))fr.removeAttribute('src');},320);
+    if(last)last.focus();
+  }
+  [].slice.call(document.querySelectorAll('a[data-doc]')).forEach(function(a){
+    a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();open(a);});
+  });
+  document.getElementById('dv-close').onclick=close;
+  dv.addEventListener('click',function(e){if(e.target===dv)close();});
+  document.addEventListener('keydown',function(e){
+    if(!dv.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='Tab'){var f=[].slice.call(dv.querySelectorAll('a:not([hidden]),button')),k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+  });
+})();
+</script>
 </body>
 </html>

@@ -369,6 +369,17 @@ section,header{scroll-margin-top:76px}
 .hero p.h-lead{font-size:1.25rem;color:var(--ink);margin-bottom:10px}
 .hero p.h-line{margin-bottom:2px}
 .hero p.h-cta{font-weight:600;color:var(--teal-deep);margin-bottom:0}
+.dv{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;background:rgba(20,20,24,.92);visibility:hidden;opacity:0;transition:opacity .3s ease-out,visibility 0s linear .3s}
+.dv.open{visibility:visible;opacity:1;transition:opacity .3s ease-out}
+.dv .panel{display:grid;grid-template-rows:auto 1fr;width:min(1000px,100%);height:min(88vh,100%);background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dv.open .panel{transform:none}
+.dv .bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:2px solid var(--ink)}
+.dv .bar b{font-family:var(--display);font-size:1.05rem;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv .bar a,.dv .bar button{font:700 .92rem/1 var(--body);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.dv .bar a:hover,.dv .bar button:hover,.dv .bar a:focus-visible,.dv .bar button:focus-visible{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;outline:none}
+.dv iframe{width:100%;height:100%;border:0;background:#f3f3f3}
+@media (max-width:620px){.dv{padding:8px}.dv .panel{height:94vh}.dv .bar{padding:8px}.dv .bar .ext{display:none}}
+@media (prefers-reduced-motion:reduce){.dv,.dv.open,.dv .panel{transition:none}}
 </style>
 </head>
 <body>
@@ -401,7 +412,7 @@ section,header{scroll-margin-top:76px}
       <p class="h-cta">Let's make something together.</p>
       <div class="btns">
         <a class="btn a" href="#projects">See my games</a>
-        <a class="btn b" href="BethanyMartin_Resume.pdf">Download CV</a>
+        <a class="btn b" data-doc="Bethany Martin, CV" href="BethanyMartin_Resume.pdf">View CV</a>
       </div>
     </div>
     <div class="portrait" id="face" role="button" tabindex="0" aria-label="Say hi">
@@ -587,25 +598,25 @@ section,header{scroll-margin-top:76px}
   <div class="wrap">
     <h2 class="sec-h">Writing &amp; Design Samples</h2>
     <div class="slist">
-      <a class="sample" href="https://docs.google.com/document/d/1gzbjQb2AsYYY2Y0zPrjzkC-ffXsVG_l-sIgczWuxAYI/edit?usp=drive_link">
+      <a class="sample" data-doc="Cardamom: GR1 GotoBed" href="https://docs.google.com/document/d/1gzbjQb2AsYYY2Y0zPrjzkC-ffXsVG_l-sIgczWuxAYI/edit?usp=drive_link">
         <h3>Cardamom:<br>GR1 GotoBed</h3>
         <span>A finished, implemented scene. I wrote the script, then built all of its functionality in Naninovel.</span>
         <span class="tags">Game Writing · Implementation</span>
         <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
       </a>
-      <a class="sample" href="https://drive.google.com/file/d/1rdp8EcVcGj_tfClCHy4zS7U3tMcDmbaf/view?usp=drive_link">
+      <a class="sample" data-doc="High on Life: First Pass" href="https://drive.google.com/file/d/1rdp8EcVcGj_tfClCHy4zS7U3tMcDmbaf/view?usp=drive_link">
         <h3>High on Life:<br>First Pass</h3>
         <span>A first-pass script from my time as a Narrative Designer, showing pacing and dialogue length per interaction.</span>
         <span class="tags">Narrative Design · Game Writing</span>
         <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
       </a>
-      <a class="sample" href="https://drive.google.com/file/d/19HJ2eQ79L2r_Omig25PxKQqRxYfXu5hX/view?usp=drive_link">
+      <a class="sample" data-doc="The Mule: Action Sequence" href="https://drive.google.com/file/d/19HJ2eQ79L2r_Omig25PxKQqRxYfXu5hX/view?usp=drive_link">
         <h3>The Mule:<br>Action Sequence</h3>
         <span>Storytelling, interactions and fail-state responses for a sequence built on puzzle solving, stealth and ingenuity.</span>
         <span class="tags">Gameplay Design · Game Writing</span>
         <span class="go"><span>Read the sample</span><span aria-hidden="true">→</span></span>
       </a>
-      <a class="sample" href="https://docs.google.com/document/d/11BUEgoUob5JMt6NyqkOeEcbv1X_ViTzs38ohF5lqyAw/edit?usp=drive_link">
+      <a class="sample" data-doc="Shabby Chic: Excerpt" href="https://docs.google.com/document/d/11BUEgoUob5JMt6NyqkOeEcbv1X_ViTzs38ohF5lqyAw/edit?usp=drive_link">
         <h3>Shabby Chic:<br>Excerpt</h3>
         <span>Short prose set on a terrible, ominous date in Hollywood.</span>
         <span class="tags">Prose Writing</span>
@@ -722,6 +733,43 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   }
   [].slice.call(document.querySelectorAll('a[href^="'+uxPath+'"]')).forEach(function(a){a.addEventListener('click',go);});
   window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
+})();
+</script>
+<div class="dv" id="dv" role="dialog" aria-modal="true" aria-labelledby="dv-title">
+  <div class="panel">
+    <div class="bar"><b id="dv-title"></b><a id="dv-dl" download>Download</a><a id="dv-ext" class="ext" target="_blank" rel="noopener">Open in new tab</a><button id="dv-close" type="button" aria-label="Close">&#x2715;</button></div>
+    <iframe id="dv-frame" title="Document viewer" loading="lazy"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var dv=document.getElementById('dv'),fr=document.getElementById('dv-frame'),tl=document.getElementById('dv-title'),dl=document.getElementById('dv-dl'),ext=document.getElementById('dv-ext'),last=null;
+  function embed(h){
+    var m=/^https:\/\/docs\.google\.com\/document\/d\/([\w-]+)/.exec(h);if(m)return 'https://docs.google.com/document/d/'+m[1]+'/preview';
+    m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(h);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+    return h;
+  }
+  function open(a){
+    var h=a.href,pdf=/\.pdf$/i.test(a.getAttribute('href'));
+    last=a;tl.textContent=a.getAttribute('data-doc')||'';fr.src=pdf?h+'#view=FitH':embed(h);ext.href=h;
+    dl.hidden=!pdf;if(pdf)dl.href=h;
+    dv.classList.add('open');document.body.style.overflow='hidden';document.getElementById('dv-close').focus();
+  }
+  function close(){
+    dv.classList.remove('open');document.body.style.overflow='';
+    setTimeout(function(){if(!dv.classList.contains('open'))fr.removeAttribute('src');},320);
+    if(last)last.focus();
+  }
+  [].slice.call(document.querySelectorAll('a[data-doc]')).forEach(function(a){
+    a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();open(a);});
+  });
+  document.getElementById('dv-close').onclick=close;
+  dv.addEventListener('click',function(e){if(e.target===dv)close();});
+  document.addEventListener('keydown',function(e){
+    if(!dv.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='Tab'){var f=[].slice.call(dv.querySelectorAll('a:not([hidden]),button')),k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+  });
 })();
 </script>
 </body>
