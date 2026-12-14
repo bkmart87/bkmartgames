@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bethany Martin, UI/UX Designer</title>
+<link rel="prefetch" href="index.html">
 <meta name="description" content="Bethany Martin, game UI/UX designer. User flows and specs, UI art and animation, and implementation in Unity and Unreal, on games from Red Dead Redemption 2 to Life is Strange: Double Exposure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -402,7 +403,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
       var w=a.offsetWidth;a.animate([{width:'0px',opacity:0,marginRight:-gap+'px'},{width:w+'px',opacity:1,marginRight:'0px'}],ease);
     });
     ux.removeAttribute('aria-current');
-    setTimeout(function(){location.href=home.href;},440);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){location.href=home.href;});});
   });
   window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
 })();

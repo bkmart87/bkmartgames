@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bethany Martin Games</title>
+<link rel="prefetch" href="UXSamples">
 <meta name="description" content="Bethany Martin, game designer and scripter in upstate New York. Gameplay, narrative and UI design on Red Dead Redemption II, High on Life, Life is Strange: Double Exposure and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -716,7 +717,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       var hw=home.offsetWidth;
       home.animate([{width:'0px',opacity:0,marginRight:-gap+'px'},{width:hw+'px',opacity:1,marginRight:'0px'}],ease);
       ux.classList.add('on');
-      setTimeout(function(){location.href=link.href;},440);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){location.href=link.href;});});
     },lift?350:0);
   }
   [].slice.call(document.querySelectorAll('a[href^="'+uxPath+'"]')).forEach(function(a){a.addEventListener('click',go);});
