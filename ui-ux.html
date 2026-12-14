@@ -142,6 +142,20 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 @media (max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.gallery{grid-template-columns:1fr}}
 
+/* pop-up viewer */
+.lb{position:fixed;inset:0;z-index:100;display:none;grid-template-columns:64px 1fr 64px;grid-template-rows:1fr auto;align-items:center;background:rgba(20,20,24,.92);padding:24px 12px}
+.lb.open{display:grid}
+.lb figure{grid-column:2;grid-row:1/3;margin:0;display:grid;justify-items:center;gap:12px;max-height:100%;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:8px;background:#fff}
+.lb figcaption{color:#e8ecee;max-width:48em;text-align:center;font-size:1rem}
+.lb figcaption b{color:var(--teal)}
+.lb button{font:700 1.6rem/1 var(--display);color:#fff;background:transparent;border:2px solid rgba(255,255,255,.5);border-radius:999px;width:48px;height:48px;cursor:pointer;justify-self:center;transition:background-color .2s,border-color .2s}
+.lb button:hover,.lb button:focus-visible{background:var(--teal-deep);border-color:var(--teal-deep);outline:none}
+.lb .prev{grid-column:1;grid-row:1}.lb .next{grid-column:3;grid-row:1}
+.lb .close{position:absolute;top:16px;right:16px;font-size:1.3rem}
+.lb .count{position:absolute;top:26px;left:24px;color:#aeb4b8;font-size:.9rem}
+@media (max-width:620px){.lb{grid-template-columns:44px 1fr 44px;padding:56px 4px 16px}.lb button{width:38px;height:38px;font-size:1.2rem}}
+
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:800px){
   section{padding:48px 0}
@@ -189,7 +203,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 <section id="case-studies">
   <div class="wrap">
     <h2 class="sec-h">Case Studies</h2>
-    <p class="sec-intro">Each one starts with the player problem, then shows what I designed and built. Click any image to see it full size.</p>
+    <p class="sec-intro">Each one starts with the player problem, then shows what I designed and built. Click any image to open it larger.</p>
 
     <article class="case">
       <div class="media fit"><img src="images/uiux/exp-hud-final.webp" alt="Objective HUD in engine: Get Cox a drink, Switch Objective"></div>
@@ -205,15 +219,15 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         </div>
       </div>
       <div class="gallery">
-        <figure><a href="images/uiux/exp-hud-spec.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-hud-spec.webp" alt="Annotated HUD wireframe" loading="lazy"></a><figcaption><b>HUD spec.</b> Every HUD element, where it sits and when it shows.</figcaption></figure>
-        <figure><a href="images/uiux/exp-hud-early.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-hud-early.webp" alt="Early objective banner mockup" loading="lazy"></a><figcaption><b>Before.</b> Early objective banner mocked up over an engine capture.</figcaption></figure>
-        <figure><a href="images/uiux/exp-hud-final.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-hud-final.webp" alt="Refined objective HUD in engine" loading="lazy"></a><figcaption><b>After.</b> The refined objective banner in engine.</figcaption></figure>
-        <figure><a href="images/uiux/exp-objective-states.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-objective-states.webp" alt="Objective state icons" loading="lazy"></a><figcaption><b>Objective states.</b> Major, active, minor, completed and failed.</figcaption></figure>
-        <figure><a href="images/uiux/exp-waypoint-plan.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-waypoint-plan.webp" alt="Waypoint placement plan" loading="lazy"></a><figcaption><b>Waypoint plan.</b> Where markers lead the player through a scene.</figcaption></figure>
-        <figure><a href="images/uiux/exp-waypoint-off.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-waypoint-off.webp" alt="HUD with waypoint disabled" loading="lazy"></a><figcaption><b>Waypoint off.</b> The HUD when the player turns the marker off.</figcaption></figure>
-        <figure><a href="images/uiux/exp-marker.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-marker.webp" alt="Objective marker mockup" loading="lazy"></a><figcaption><b>Objective marker.</b> Mockup of the in-world marker.</figcaption></figure>
-        <figure><a href="images/uiux/exp-inventory-wire.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-inventory-wire.webp" alt="Inventory wireframe" loading="lazy"></a><figcaption><b>Inventory, wireframe.</b> Layout and controls first.</figcaption></figure>
-        <figure><a href="images/uiux/exp-inventory-mock.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-inventory-mock.webp" alt="Inventory mockup" loading="lazy"></a><figcaption><b>Inventory, mockup.</b> The same screen with art applied.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-hud-spec.webp"><img src="images/uiux/exp-hud-spec.webp" alt="Annotated HUD wireframe" loading="lazy"></a><figcaption><b>HUD spec.</b> Every HUD element, where it sits and when it shows.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-hud-early.webp"><img src="images/uiux/exp-hud-early.webp" alt="Early objective banner mockup" loading="lazy"></a><figcaption><b>Before.</b> Early objective banner mocked up over an engine capture.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-hud-final.webp"><img src="images/uiux/exp-hud-final.webp" alt="Refined objective HUD in engine" loading="lazy"></a><figcaption><b>After.</b> The refined objective banner in engine.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-objective-states.webp"><img src="images/uiux/exp-objective-states.webp" alt="Objective state icons" loading="lazy"></a><figcaption><b>Objective states.</b> Major, active, minor, completed and failed.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-waypoint-plan.webp"><img src="images/uiux/exp-waypoint-plan.webp" alt="Waypoint placement plan" loading="lazy"></a><figcaption><b>Waypoint plan.</b> Where markers lead the player through a scene.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-waypoint-off.webp"><img src="images/uiux/exp-waypoint-off.webp" alt="HUD with waypoint disabled" loading="lazy"></a><figcaption><b>Waypoint off.</b> The HUD when the player turns the marker off.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-marker.webp"><img src="images/uiux/exp-marker.webp" alt="Objective marker mockup" loading="lazy"></a><figcaption><b>Objective marker.</b> Mockup of the in-world marker.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-inventory-wire.webp"><img src="images/uiux/exp-inventory-wire.webp" alt="Inventory wireframe" loading="lazy"></a><figcaption><b>Inventory, wireframe.</b> Layout and controls first.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/exp-inventory-mock.webp"><img src="images/uiux/exp-inventory-mock.webp" alt="Inventory mockup" loading="lazy"></a><figcaption><b>Inventory, mockup.</b> The same screen with art applied.</figcaption></figure>
       </div>
     </article>
 
@@ -231,13 +245,13 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         </div>
       </div>
       <div class="gallery">
-        <figure><a href="images/uiux/lis-hotspot-spec.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-hotspot-spec.webp" alt="Hotspot functionality spec" loading="lazy"></a><figcaption><b>Hotspot spec.</b> What shows in the world and what shows on screen.</figcaption></figure>
-        <figure><a href="images/uiux/lis-hotspot-spec-2.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-hotspot-spec-2.webp" alt="Hotspot functionality spec, part 2" loading="lazy"></a><figcaption><b>Hotspot spec, part 2.</b> States and behavior.</figcaption></figure>
-        <figure><a href="images/uiux/lis-hotspot-v1.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-hotspot-v1.webp" alt="First hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, first pass.</b></figcaption></figure>
-        <figure><a href="images/uiux/lis-hotspot-v2.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-hotspot-v2.webp" alt="Second hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, second pass.</b> Reworked after review.</figcaption></figure>
-        <figure><a href="images/uiux/lis-phone-before.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-phone-before.webp" alt="Phone schedule screen, first version" loading="lazy"></a><figcaption><b>Phone schedule, before.</b></figcaption></figure>
-        <figure><a href="images/uiux/lis-phone-after.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-phone-after.webp" alt="Phone schedule as a timeline" loading="lazy"></a><figcaption><b>Phone schedule, after.</b> Reworked as a timeline.</figcaption></figure>
-        <figure><a href="images/uiux/lis-timeline-rule.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-timeline-rule.webp" alt="Timeline icon color key" loading="lazy"></a><figcaption><b>Timeline icon rule.</b> What each color means.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-hotspot-spec.webp"><img src="images/uiux/lis-hotspot-spec.webp" alt="Hotspot functionality spec" loading="lazy"></a><figcaption><b>Hotspot spec.</b> What shows in the world and what shows on screen.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-hotspot-spec-2.webp"><img src="images/uiux/lis-hotspot-spec-2.webp" alt="Hotspot functionality spec, part 2" loading="lazy"></a><figcaption><b>Hotspot spec, part 2.</b> States and behavior.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-hotspot-v1.webp"><img src="images/uiux/lis-hotspot-v1.webp" alt="First hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, first pass.</b></figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-hotspot-v2.webp"><img src="images/uiux/lis-hotspot-v2.webp" alt="Second hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, second pass.</b> Reworked after review.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-phone-before.webp"><img src="images/uiux/lis-phone-before.webp" alt="Phone schedule screen, first version" loading="lazy"></a><figcaption><b>Phone schedule, before.</b></figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-phone-after.webp"><img src="images/uiux/lis-phone-after.webp" alt="Phone schedule as a timeline" loading="lazy"></a><figcaption><b>Phone schedule, after.</b> Reworked as a timeline.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-timeline-rule.webp"><img src="images/uiux/lis-timeline-rule.webp" alt="Timeline icon color key" loading="lazy"></a><figcaption><b>Timeline icon rule.</b> What each color means.</figcaption></figure>
       </div>
     </article>
 
@@ -279,27 +293,27 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     <p class="sec-intro">Flows, input maps and icons from the same Deck Nine work.</p>
     <div class="grid">
       <div class="card">
-        <a class="media" href="images/uiux/lis-settings-flow.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-settings-flow.webp" alt="Settings menu flowchart" loading="lazy"></a>
+        <a class="media" data-lb href="images/uiux/lis-settings-flow.webp"><img src="images/uiux/lis-settings-flow.webp" alt="Settings menu flowchart" loading="lazy"></a>
         <h3>Settings flow</h3>
         <p>Language, subtitles, video, audio and controls, with PC and console branches. Life is Strange, Deck Nine.</p>
       </div>
       <div class="card">
-        <a class="media" href="images/uiux/exp-controller.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-controller.webp" alt="Controller, mouse and keyboard map" loading="lazy"></a>
+        <a class="media" data-lb href="images/uiux/exp-controller.webp"><img src="images/uiux/exp-controller.webp" alt="Controller, mouse and keyboard map" loading="lazy"></a>
         <h3>Input map</h3>
         <p>Controller, mouse and keyboard bindings, including zero-G movement. The Expanse.</p>
       </div>
       <div class="card">
-        <a class="media" href="images/uiux/exp-radio-flow.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-radio-flow.webp" alt="Radio call UX flow" loading="lazy"></a>
+        <a class="media" data-lb href="images/uiux/exp-radio-flow.svg"><img src="images/uiux/exp-radio-flow.svg" alt="Radio call UX flow" loading="lazy"></a>
         <h3>Radio call flow</h3>
         <p>How incoming and outgoing calls play out on screen. The Expanse.</p>
       </div>
       <div class="card">
-        <a class="media" href="images/uiux/exp-interrupt-flow.webp" target="_blank" rel="noopener"><img src="images/uiux/exp-interrupt-flow.webp" alt="Interrupted call UX flow" loading="lazy"></a>
+        <a class="media" data-lb href="images/uiux/exp-interrupt-flow.webp"><img src="images/uiux/exp-interrupt-flow.webp" alt="Interrupted call UX flow" loading="lazy"></a>
         <h3>Interrupted calls</h3>
         <p>What happens when a call cuts into dialogue or play. The Expanse.</p>
       </div>
       <div class="card">
-        <a class="media" href="images/uiux/lis-icons.webp" target="_blank" rel="noopener"><img src="images/uiux/lis-icons.webp" alt="Icon set" loading="lazy"></a>
+        <a class="media" data-lb href="images/uiux/lis-icons.webp"><img src="images/uiux/lis-icons.webp" alt="Icon set" loading="lazy"></a>
         <h3>Icon set</h3>
         <p>Icons for the phone and interaction concepts. Life is Strange, Deck Nine.</p>
       </div>
@@ -319,6 +333,46 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 </section>
 </main>
 <footer><div class="wrap">© <span id="yr">2026</span> Bethany Martin. Game titles and logos belong to their owners.</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <span class="count" id="lb-count"></span>
+  <button class="close" id="lb-close" aria-label="Close">&times;</button>
+  <button class="prev" id="lb-prev" aria-label="Previous image">&lsaquo;</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="next" id="lb-next" aria-label="Next image">&rsaquo;</button>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a[data-lb]'));
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cnt=document.getElementById('lb-count');
+  var i=0,last=null;
+  function caption(a){
+    var fc=a.parentNode.querySelector('figcaption');
+    if(fc) return fc.innerHTML;
+    var card=a.closest('.card');
+    if(card){var h=card.querySelector('h3'),p=card.querySelector('p');return '<b>'+h.textContent+'.</b> '+(p?p.textContent:'');}
+    return '';
+  }
+  function show(n){
+    i=(n+links.length)%links.length;var a=links[i],t=a.querySelector('img');
+    img.src=a.getAttribute('href');img.alt=t?t.alt:'';cap.innerHTML=caption(a);cnt.textContent=(i+1)+' / '+links.length;
+  }
+  function open(n){last=document.activeElement;show(n);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-close').focus();}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';img.removeAttribute('src');if(last)last.focus();}
+  links.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();open(n);});});
+  document.getElementById('lb-close').onclick=close;
+  document.getElementById('lb-prev').onclick=function(){show(i-1);};
+  document.getElementById('lb-next').onclick=function(){show(i+1);};
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);
+    else if(e.key==='Tab'){var f=[].slice.call(lb.querySelectorAll('button')),k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+  });
+  var sx=null;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));sx=null;});
+})();
+</script>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
