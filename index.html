@@ -750,7 +750,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     return h;
   }
   function open(a){
-    var h=a.href,pdf=/\.pdf$/i.test(a.getAttribute('href'));
+    var src=a.getAttribute('data-href'),h=new URL(src,location.href).href,pdf=/\.pdf$/i.test(src);
     last=a;tl.textContent=a.getAttribute('data-doc')||'';fr.src=pdf?h+'#view=FitH':embed(h);ext.href=h;
     dl.hidden=!pdf;if(pdf)dl.href=h;
     dv.classList.add('open');document.body.style.overflow='hidden';document.getElementById('dv-close').focus();
@@ -761,7 +761,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if(last)last.focus();
   }
   [].slice.call(document.querySelectorAll('a[data-doc]')).forEach(function(a){
-    a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();open(a);});
+    a.setAttribute('data-href',a.getAttribute('href'));a.removeAttribute('href');
+    a.setAttribute('role','button');a.tabIndex=0;a.style.cursor='pointer';
+    a.addEventListener('click',function(e){e.preventDefault();open(a);});
+    a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(a);}});
   });
   document.getElementById('dv-close').onclick=close;
   dv.addEventListener('click',function(e){if(e.target===dv)close();});
