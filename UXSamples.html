@@ -228,7 +228,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 <section id="case-studies">
   <div class="wrap">
     <h2 class="sec-h">Case Studies</h2>
-    <p class="sec-intro">Each one starts with the player problem, then shows the work that solved it. Click any image to open it larger.</p>
+    <p class="sec-intro">Each one starts with the player problem, then shows the work that solved it. Select any image to enlarge it.</p>
 
     <article class="case" id="expanse">
       <div class="media fit"><img src="images/uiux/exp-hud-final.webp" alt="Objective HUD in engine: Get Cox a drink, Switch Objective"></div>
@@ -240,7 +240,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         <div class="beats">
           <div class="beat"><h4>The problem</h4><p>Playtesters kept getting lost aboard the ship.</p></div>
           <div class="beat"><h4>What I did</h4><p>I specced the HUD, designed the objective states and waypoint plan, built a spline-based compass, and implemented the gameplay UI in C++ and Blueprints.</p></div>
-          <div class="beat"><h4>The result</h4><p>Playtesters stopped getting lost.</p></div>
+          <div class="beat"><h4>The result</h4><p>In later playtests, players no longer got lost aboard the ship.</p></div>
         </div>
       </div>
       <div class="gallery">
@@ -262,15 +262,15 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         <p class="badge">Pre-production concepts, mocked up on Life is Strange (2015) scenes</p>
         <div class="tags"><span>Interaction prompts</span><span>Specs</span><span>Motion</span></div>
         <div class="beats">
-          <div class="beat"><h4>The problem</h4><p>Interaction prompts were 3D text drawn in the world with perspective, so they looked janky and read poorly at an angle. Newer games had moved past that.</p></div>
-          <div class="beat"><h4>What I did</h4><p>I designed screen-space hotspots that clip to the object's position in the world and react to where the camera is facing, animated the prompt, and wrote the specs.</p></div>
-          <div class="beat"><h4>The result</h4><p>The prompts stopped looking janky. They stay flat and readable on screen while tracking the object in the world.</p></div>
+          <div class="beat"><h4>The problem</h4><p>Interaction prompts were rendered as 3D text in world space, so perspective distorted them and they were hard to read at an angle. Current games had moved past this approach.</p></div>
+          <div class="beat"><h4>What I did</h4><p>I designed hotspots that anchor to the object in world space but render in screen space, inside a container that tracks the camera. I also animated the prompt and wrote the specs.</p></div>
+          <div class="beat"><h4>The result</h4><p>The interaction prompts now follow the industry standard: partly in world space, partly in screen space, inside a camera-facing container. The result is a more polished system that is easier to use.</p></div>
         </div>
       </div>
       <div class="gallery">
         <figure><a data-lb href="images/uiux/lis-hotspot-spec.webp"><img src="images/uiux/lis-hotspot-spec.webp" alt="Hotspot functionality spec" loading="lazy"></a><figcaption><b>Hotspot spec.</b> What shows in the world and what shows on screen.</figcaption></figure>
         <figure><a data-lb href="images/uiux/lis-hotspot-spec-2.webp"><img src="images/uiux/lis-hotspot-spec-2.webp" alt="Hotspot functionality spec, part 2" loading="lazy"></a><figcaption><b>Hotspot spec, part 2.</b> States and behavior.</figcaption></figure>
-        <figure><a data-lb href="images/uiux/lis-hotspot-v1.webp"><img src="images/uiux/lis-hotspot-v1.webp" alt="Hotspot concept in a scene" loading="lazy"></a><figcaption><b>Hotspot in a scene.</b></figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-hotspot-v1.webp"><img src="images/uiux/lis-hotspot-v1.webp" alt="Hotspot concept in a scene" loading="lazy"></a><figcaption><b>Hotspot in a scene.</b> The prompt mocked up in context.</figcaption></figure>
       </div>
     </article>
 
@@ -283,7 +283,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         <div class="beats">
           <div class="beat"><h4>The problem</h4><p>Playtesters couldn't keep track of their relationship choices.</p></div>
           <div class="beat"><h4>What I did</h4><p>I designed, drew, animated and implemented every screen and UI component in Unity, and added a status screen that shows who is on track to adopt Cardamom and which story branch the owner is on.</p></div>
-          <div class="beat"><h4>The result</h4><p>It works like a debug view for the story. Once players learned the screen, they could track their progress with each character.</p></div>
+          <div class="beat"><h4>The result</h4><p>The screen works as a player-facing debug view for the story. Once players learned it, they could track their progress with each character.</p></div>
         </div>
       </div>
       <div class="gallery">
@@ -304,7 +304,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
       <div class="card">
         <a class="media" data-lb href="images/uiux/card-gift-ui.webp"><img src="images/uiux/card-gift-ui.webp" alt="Cardamom item inspect screen with a Give To button for each character" loading="lazy"></a>
         <h3>Item inspect screen</h3>
-        <p>Inspect an item, then give it to a character or put it back. Cardamom.</p>
+        <p>Inspect an item, then give it to a character or return it. Cardamom.</p>
       </div>
       <div class="card">
         <a class="media" data-lb href="images/uiux/exp-radio-flow.svg"><img src="images/uiux/exp-radio-flow.svg" alt="Radio call UX flow" loading="lazy"></a>
@@ -319,7 +319,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
       <div class="card">
         <a class="media" data-lb href="images/uiux/exp-interrupt-flow.webp"><img src="images/uiux/exp-interrupt-flow.webp" alt="Interrupted call UX flow" loading="lazy"></a>
         <h3>Interrupted calls</h3>
-        <p>What happens when a call cuts into dialogue or play. The Expanse.</p>
+        <p>How the HUD handles a call that interrupts dialogue or gameplay. The Expanse.</p>
       </div>
       <div class="card">
         <a class="media" data-lb href="images/uiux/exp-controller.webp"><img src="images/uiux/exp-controller.webp" alt="Controller, mouse and keyboard map" loading="lazy"></a>
