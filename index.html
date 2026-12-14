@@ -618,25 +618,25 @@ section,header{scroll-margin-top:76px}
   <div class="wrap">
     <h2 class="sec-h">UI &amp; UX Samples</h2>
     <div class="slist">
-      <a class="sample" href="UXSamples#expanse">
+      <a class="sample" href="UXSamples#lb=exp-hud-final">
         <h3>The Expanse:<br>HUD &amp; Wayfinding</h3>
         <span>HUD spec, objective states and waypoint plan for a ship where playtesters kept getting lost.</span>
         <span class="tags">UI Spec · Gameplay UI</span>
         <span class="go"><span>See the sample</span><span aria-hidden="true">→</span></span>
       </a>
-      <a class="sample" href="UXSamples#life-is-strange">
+      <a class="sample" href="UXSamples#lb=lis-hotspot-spec">
         <h3>Life is Strange:<br>Interaction Concepts</h3>
         <span>Animated hotspot prompts, with specs for how they behave in the world and on screen.</span>
         <span class="tags">UX Concepts · Motion</span>
         <span class="go"><span>See the sample</span><span aria-hidden="true">→</span></span>
       </a>
-      <a class="sample" href="UXSamples#samples">
+      <a class="sample" href="UXSamples#lb=exp-radio-flow">
         <h3>Radio Call<br>UX Flow</h3>
         <span>How crew calls reach the player, from the ring to the answer and back.</span>
         <span class="tags">User Flow · UX</span>
         <span class="go"><span>See the sample</span><span aria-hidden="true">→</span></span>
       </a>
-      <a class="sample" href="UXSamples#samples">
+      <a class="sample" href="UXSamples#lb=lis-settings-flow">
         <h3>Settings<br>Menu Flow</h3>
         <span>Language, subtitles, video, audio and controls, with PC and console branches.</span>
         <span class="tags">User Flow · Options</span>
@@ -696,29 +696,31 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   var nav=document.querySelector('.top nav');if(!nav)return;
   var ux=[].slice.call(nav.querySelectorAll('a')).filter(function(a){return a.textContent.trim()==='UI/UX';})[0];if(!ux)return;
   var keep=function(a){var t=a.textContent.trim();return t==='UI/UX'||t==='Contact';};
-  var home=null;
-  ux.addEventListener('click',function(e){
+  var home=null,uxPath=ux.getAttribute('href');
+  function go(e){
+    var link=e.currentTarget;
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!ux.animate)return;
     e.preventDefault();
     var gap=parseFloat(getComputedStyle(nav).columnGap)||22,ease={duration:420,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'};
-    [].slice.call(nav.querySelectorAll('a')).forEach(function(a){
-      if(keep(a))return;
-      var w=a.offsetWidth;a.style.overflow='hidden';a.style.whiteSpace='nowrap';
-      a.animate([{width:w+'px',opacity:1,marginRight:'0px'},{width:'0px',opacity:0,marginRight:-gap+'px'}],ease);
-    });
-    home=document.createElement('a');home.href='index.html';home.textContent='Home';home.setAttribute('aria-hidden','true');
-    home.style.overflow='hidden';home.style.whiteSpace='nowrap';nav.insertBefore(home,nav.firstChild);
-    var hw=home.offsetWidth;
-    home.animate([{width:'0px',opacity:0,marginRight:-gap+'px'},{width:hw+'px',opacity:1,marginRight:'0px'}],ease);
-    ux.classList.add('on');
-    setTimeout(function(){location.href=ux.href;},440);
-  });
-  window.addEventListener('pageshow',function(e){
-    if(!e.persisted)return;
-    [].slice.call(nav.querySelectorAll('a')).forEach(function(a){a.getAnimations().forEach(function(x){x.cancel();});a.style.overflow='';a.style.whiteSpace='';});
-    if(home){home.remove();home=null;}ux.classList.remove('on');
-  });
+    var lift=link!==ux&&nav.getBoundingClientRect().bottom<0;
+    if(lift)window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(function(){
+      [].slice.call(nav.querySelectorAll('a')).forEach(function(a){
+        if(keep(a))return;
+        var w=a.offsetWidth;a.style.overflow='hidden';a.style.whiteSpace='nowrap';
+        a.animate([{width:w+'px',opacity:1,marginRight:'0px'},{width:'0px',opacity:0,marginRight:-gap+'px'}],ease);
+      });
+      home=document.createElement('a');home.href='#';home.textContent='Home';home.setAttribute('aria-hidden','true');home.tabIndex=-1;
+      home.style.overflow='hidden';home.style.whiteSpace='nowrap';nav.insertBefore(home,nav.firstChild);
+      var hw=home.offsetWidth;
+      home.animate([{width:'0px',opacity:0,marginRight:-gap+'px'},{width:hw+'px',opacity:1,marginRight:'0px'}],ease);
+      ux.classList.add('on');
+      setTimeout(function(){location.href=link.href;},440);
+    },lift?350:0);
+  }
+  [].slice.call(document.querySelectorAll('a[href^="'+uxPath+'"]')).forEach(function(a){a.addEventListener('click',go);});
+  window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
 })();
 </script>
 </body>
