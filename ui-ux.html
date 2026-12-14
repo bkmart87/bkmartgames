@@ -114,6 +114,7 @@ section{padding:68px 0}
 .card{display:grid;grid-template-rows:auto auto 1fr;gap:10px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:18px;transition:transform .2s ease-out,box-shadow .2s ease-out}
 .card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--teal)}
 .card .media{aspect-ratio:4/3;border-radius:10px}
+.card .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .card h3{font-size:1.15rem;font-weight:700;color:var(--teal-deep)}
 .card p{font-size:.98rem;color:#4c4b52}
 
@@ -187,6 +188,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
       BKM Games
     </a>
     <nav aria-label="Sections">
+      <a href="index.html">Home</a>
       <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
@@ -214,7 +216,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 <section id="case-studies">
   <div class="wrap">
     <h2 class="sec-h">Case Studies</h2>
-    <p class="sec-intro">Each one starts with the player problem, then shows what I designed and built. Click any image to open it larger.</p>
+    <p class="sec-intro">Each one starts with the player problem, then shows the work that solved it. Click any image to open it larger.</p>
 
     <article class="case" id="expanse">
       <div class="media fit"><img src="images/uiux/exp-hud-final.webp" alt="Objective HUD in engine: Get Cox a drink, Switch Objective"></div>
@@ -237,8 +239,6 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         <figure><a data-lb href="images/uiux/exp-waypoint-plan.webp"><img src="images/uiux/exp-waypoint-plan.webp" alt="Waypoint placement plan" loading="lazy"></a><figcaption><b>Waypoint plan.</b> Where markers lead the player through a scene.</figcaption></figure>
         <figure><a data-lb href="images/uiux/exp-waypoint-off.webp"><img src="images/uiux/exp-waypoint-off.webp" alt="HUD with waypoint disabled" loading="lazy"></a><figcaption><b>Waypoint off.</b> The HUD when the player turns the marker off.</figcaption></figure>
         <figure><a data-lb href="images/uiux/exp-marker.webp"><img src="images/uiux/exp-marker.webp" alt="Objective marker mockup" loading="lazy"></a><figcaption><b>Objective marker.</b> Mockup of the in-world marker.</figcaption></figure>
-        <figure><a data-lb href="images/uiux/exp-inventory-wire.webp"><img src="images/uiux/exp-inventory-wire.webp" alt="Inventory wireframe" loading="lazy"></a><figcaption><b>Inventory, wireframe.</b> Layout and controls first.</figcaption></figure>
-        <figure><a data-lb href="images/uiux/exp-inventory-mock.webp"><img src="images/uiux/exp-inventory-mock.webp" alt="Inventory mockup" loading="lazy"></a><figcaption><b>Inventory, mockup.</b> The same screen with art applied.</figcaption></figure>
       </div>
     </article>
 
@@ -248,21 +248,18 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         <div class="chead"><h3>Life is Strange Concepts</h3></div>
         <p class="cmeta">Gameplay Designer <span class="at">@Deck Nine Games</span>, with Square Enix <span class="when">2021 – 2022</span></p>
         <p class="badge">Pre-production concepts, mocked up on Life is Strange (2015) scenes</p>
-        <div class="tags"><span>Interaction prompts</span><span>Phone UI</span><span>Specs</span><span>Motion</span></div>
+        <div class="tags"><span>Interaction prompts</span><span>Specs</span><span>Motion</span></div>
         <div class="beats">
-          <div class="beat"><h4>The problem</h4><p><span class="fill">The design problem the hotspots and phone had to solve.</span></p></div>
-          <div class="beat"><h4>What I did</h4><p>I designed interaction hotspots and the phone menu, animated the hotspot prompt, and wrote specs for how each one behaves in the world and on screen.</p></div>
-          <div class="beat"><h4>The result</h4><p><span class="fill">What happened to these concepts.</span></p></div>
+          <div class="beat"><h4>The problem</h4><p><span class="fill">The design problem the hotspots had to solve.</span></p></div>
+          <div class="beat"><h4>What I did</h4><p>I designed the interaction hotspots, animated the prompt, and wrote specs for how a hotspot behaves in the world and on screen.</p></div>
+          <div class="beat"><h4>The result</h4><p><span class="fill">What happened to the hotspot concept.</span></p></div>
         </div>
       </div>
       <div class="gallery">
         <figure><a data-lb href="images/uiux/lis-hotspot-spec.webp"><img src="images/uiux/lis-hotspot-spec.webp" alt="Hotspot functionality spec" loading="lazy"></a><figcaption><b>Hotspot spec.</b> What shows in the world and what shows on screen.</figcaption></figure>
         <figure><a data-lb href="images/uiux/lis-hotspot-spec-2.webp"><img src="images/uiux/lis-hotspot-spec-2.webp" alt="Hotspot functionality spec, part 2" loading="lazy"></a><figcaption><b>Hotspot spec, part 2.</b> States and behavior.</figcaption></figure>
         <figure><a data-lb href="images/uiux/lis-hotspot-v1.webp"><img src="images/uiux/lis-hotspot-v1.webp" alt="First hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, first pass.</b></figcaption></figure>
-        <figure><a data-lb href="images/uiux/lis-hotspot-v2.webp"><img src="images/uiux/lis-hotspot-v2.webp" alt="Second hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, second pass.</b> Reworked after review.</figcaption></figure>
-        <figure><a data-lb href="images/uiux/lis-phone-before.webp"><img src="images/uiux/lis-phone-before.webp" alt="Phone schedule screen, first version" loading="lazy"></a><figcaption><b>Phone schedule, before.</b></figcaption></figure>
-        <figure><a data-lb href="images/uiux/lis-phone-after.webp"><img src="images/uiux/lis-phone-after.webp" alt="Phone schedule as a timeline" loading="lazy"></a><figcaption><b>Phone schedule, after.</b> Reworked as a timeline.</figcaption></figure>
-        <figure><a data-lb href="images/uiux/lis-timeline-rule.webp"><img src="images/uiux/lis-timeline-rule.webp" alt="Timeline icon color key" loading="lazy"></a><figcaption><b>Timeline icon rule.</b> What each color means.</figcaption></figure>
+        <figure><a data-lb href="images/uiux/lis-hotspot-v2.webp"><img src="images/uiux/lis-hotspot-v2.webp" alt="Second hotspot concept" loading="lazy"></a><figcaption><b>Hotspot, second pass.</b></figcaption></figure>
       </div>
     </article>
 
@@ -280,33 +277,28 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
       </div>
     </article>
 
-    <div class="nda">
-      <div>
-        <h3>Unannounced Game</h3>
-        <p class="cmeta">Game Developer <span class="at">@Kangy Roo Creative</span> <span class="when">2026 – now</span></p>
-        <div class="tags"><span>Steam</span><span>Console</span><span>UX flow</span><span>UI spec</span></div>
-      </div>
-      <div>
-        <ul>
-          <li>Authored the UX flow and a screen-by-screen UI and functionality spec</li>
-          <li>Wrote the gameplay UI spec</li>
-          <li>Set up a staged UI art process that uses AI-generated concepts to speed up approvals</li>
-        </ul>
-        <p class="note">This work is under NDA, so I can't show it yet. I'm glad to talk through the process.</p>
-      </div>
-    </div>
   </div>
 </section>
 
 <section class="more" id="samples">
   <div class="wrap">
     <h2 class="sec-h">More Samples</h2>
-    <p class="sec-intro">Flows and input maps from the same Deck Nine work.</p>
+    <p class="sec-intro">Flows, input maps and screens from the same Deck Nine work.</p>
     <div class="grid">
+      <div class="card">
+        <a class="media" data-lb href="images/uiux/exp-radio-flow.svg"><img src="images/uiux/exp-radio-flow.svg" alt="Radio call UX flow" loading="lazy"></a>
+        <h3>Radio call flow</h3>
+        <p>How incoming and outgoing calls play out on screen. The Expanse.</p>
+      </div>
       <div class="card">
         <a class="media" data-lb href="images/uiux/lis-settings-flow.webp"><img src="images/uiux/lis-settings-flow.webp" alt="Settings menu flowchart" loading="lazy"></a>
         <h3>Settings flow</h3>
         <p>Language, subtitles, video, audio and controls, with PC and console branches. Life is Strange, Deck Nine.</p>
+      </div>
+      <div class="card">
+        <a class="media" data-lb href="images/uiux/exp-interrupt-flow.webp"><img src="images/uiux/exp-interrupt-flow.webp" alt="Interrupted call UX flow" loading="lazy"></a>
+        <h3>Interrupted calls</h3>
+        <p>What happens when a call cuts into dialogue or play. The Expanse.</p>
       </div>
       <div class="card">
         <a class="media" data-lb href="images/uiux/exp-controller.webp"><img src="images/uiux/exp-controller.webp" alt="Controller, mouse and keyboard map" loading="lazy"></a>
@@ -314,14 +306,19 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
         <p>Controller, mouse and keyboard bindings, including zero-G movement. The Expanse.</p>
       </div>
       <div class="card">
-        <a class="media" data-lb href="images/uiux/exp-radio-flow.svg"><img src="images/uiux/exp-radio-flow.svg" alt="Radio call UX flow" loading="lazy"></a>
-        <h3>Radio call flow</h3>
-        <p>How incoming and outgoing calls play out on screen. The Expanse.</p>
+        <div class="pair"><a class="media" data-lb href="images/uiux/exp-inventory-wire.webp"><img src="images/uiux/exp-inventory-wire.webp" alt="Inventory wireframe" loading="lazy"></a><a class="media" data-lb href="images/uiux/exp-inventory-mock.webp"><img src="images/uiux/exp-inventory-mock.webp" alt="Inventory mockup" loading="lazy"></a></div>
+        <h3>Inventory</h3>
+        <p>Wireframe first, then the same screen with art applied. The Expanse.</p>
       </div>
       <div class="card">
-        <a class="media" data-lb href="images/uiux/exp-interrupt-flow.webp"><img src="images/uiux/exp-interrupt-flow.webp" alt="Interrupted call UX flow" loading="lazy"></a>
-        <h3>Interrupted calls</h3>
-        <p>What happens when a call cuts into dialogue or play. The Expanse.</p>
+        <div class="pair"><a class="media" data-lb href="images/uiux/lis-phone-before.webp"><img src="images/uiux/lis-phone-before.webp" alt="Phone schedule screen, first version" loading="lazy"></a><a class="media" data-lb href="images/uiux/lis-phone-after.webp"><img src="images/uiux/lis-phone-after.webp" alt="Phone schedule as a timeline" loading="lazy"></a></div>
+        <h3>Phone schedule</h3>
+        <p>The first version, then reworked as a timeline. Life is Strange, Deck Nine.</p>
+      </div>
+      <div class="card">
+        <a class="media" data-lb href="images/uiux/lis-timeline-rule.webp"><img src="images/uiux/lis-timeline-rule.webp" alt="Timeline icon color key" loading="lazy"></a>
+        <h3>Timeline icon rule</h3>
+        <p>What each timeline color and orientation means. Life is Strange, Deck Nine.</p>
       </div>
     </div>
   </div>
