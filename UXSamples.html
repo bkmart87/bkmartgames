@@ -375,9 +375,8 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
   function deep(){
     var m=/^#lb=([a-z0-9-]+)$/.exec(location.hash);if(!m)return;
     var n=-1;links.forEach(function(a,k){if(n<0&&a.getAttribute('href').indexOf('images/uiux/'+m[1]+'.')===0)n=k;});if(n<0)return;
-    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,t=links[n].closest('article,section')||links[n];
-    t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
-    setTimeout(function(){open(n);},still?0:650);
+    var t=links[n].closest('article,section')||links[n];
+    open(n);t.scrollIntoView({behavior:'auto',block:'start'});
   }
   deep();window.addEventListener('hashchange',deep);
   var sx=null;
