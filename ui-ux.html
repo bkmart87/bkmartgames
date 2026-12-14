@@ -35,7 +35,7 @@ a:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-section,header{scroll-margin-top:76px}
+section,header,.case{scroll-margin-top:76px}
 section{padding:68px 0}
 
 /* header */
@@ -46,8 +46,8 @@ section{padding:68px 0}
 .logo:hover img{transform:rotate(-8deg) scale(1.08)}
 .top nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
 .top nav a{position:relative;text-decoration:none;font-weight:600;padding:6px 0}
-.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .14s ease-out}
-.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-in-out}
+.top nav a:hover::after,.top nav a:focus-visible::after,.top nav a[aria-current]::after{transform:scaleX(1)}
 
 /* hero */
 .hero{background:linear-gradient(180deg,#fff 0%,var(--band) 100%);border-bottom:2px solid var(--ink)}
@@ -119,10 +119,19 @@ section{padding:68px 0}
 
 /* contact */
 .contact{background:var(--ink) radial-gradient(600px 300px at 90% 120%,rgba(127,177,192,.22),transparent 70%);color:#fff}
-.contact p{font-size:1.15rem;margin-bottom:18px;max-width:34em}
-.contact .btn{background:var(--teal);border-color:var(--teal);color:var(--ink)}
-.contact .btn.b{background:transparent;border-color:#fff;color:#fff}
-.contact .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.contact .sec-h{margin:0 0 28px}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.clist li{display:flex;align-items:center;gap:14px;font:600 1.25rem/1.3 var(--body)}
+.clist svg{width:24px;height:24px;fill:var(--teal);flex:none}
+.clist a{text-decoration:none;overflow-wrap:anywhere;color:#fff}
+.clist a:hover{color:var(--teal)}
+.crow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.social{display:flex;gap:10px;align-items:center}
+.social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#fff;border:2px solid rgba(255,255,255,.35);text-decoration:none}
+.social a:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
+.social svg{width:20px;height:20px;fill:currentColor}
+.social img{width:22px;height:22px;filter:invert(1)}
+.clist a,.social a{transition:color .3s ease-in-out,border-color .3s ease-in-out,transform .3s ease-in-out}
 footer{background:var(--ink);color:#aeb4b8;font-size:.9rem;border-top:1px solid #47464c}
 footer .wrap{padding-top:18px;padding-bottom:18px}
 
@@ -173,15 +182,17 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 <body>
 <header class="top" id="home">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="BKM Games, main page">
+    <a class="logo" href="index.html" aria-label="BKM Games, home">
       <img src="images/logo-controller.webp" alt="">
       BKM Games
     </a>
     <nav aria-label="Sections">
-      <a href="#case-studies">Case Studies</a>
-      <a href="#samples">Samples</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#samples">Work Samples</a>
+      <a href="ui-ux.html" aria-current="page">UI/UX</a>
       <a href="#contact">Contact</a>
-      <a href="index.html">All Work</a>
     </nav>
   </div>
 </header>
@@ -205,7 +216,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     <h2 class="sec-h">Case Studies</h2>
     <p class="sec-intro">Each one starts with the player problem, then shows what I designed and built. Click any image to open it larger.</p>
 
-    <article class="case">
+    <article class="case" id="expanse">
       <div class="media fit"><img src="images/uiux/exp-hud-final.webp" alt="Objective HUD in engine: Get Cox a drink, Switch Objective"></div>
       <div>
         <div class="chead"><h3>The Expanse: A Telltale Series</h3></div>
@@ -231,7 +242,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
       </div>
     </article>
 
-    <article class="case">
+    <article class="case" id="life-is-strange">
       <div class="media fit"><video src="images/uiux/lis-hotspot-anim.mp4" poster="images/uiux/lis-hotspot-anim-poster.jpg" autoplay muted loop playsinline aria-label="Animated hotspot concept: a Pencil Case prompt with Look, Open, Take and Use"></video></div>
       <div>
         <div class="chead"><h3>Life is Strange Concepts</h3></div>
@@ -319,10 +330,16 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 <section class="contact" id="contact">
   <div class="wrap">
     <h2 class="sec-h">Contact</h2>
-    <p>I'm open to UI/UX roles, on site or remote, and to relocating.</p>
-    <div class="btns">
-      <a class="btn a" href="index.html#contact">Get in touch</a>
-      <a class="btn b" href="https://www.linkedin.com/in/bethanymartins/">LinkedIn</a>
+    <div class="crow">
+    <ul class="clist">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5C4.00544 5 3.05161 5.39509 2.34835 6.09835C1.64509 6.80161 1.25 7.75544 1.25 8.75V16.25H8.75V8.75C8.75 7.75544 8.35491 6.80161 7.65165 6.09835C6.94839 5.39509 5.99456 5 5 5ZM5 3.75H15C16.3261 3.75 17.5979 4.27678 18.5355 5.21447C19.4732 6.15215 20 7.42392 20 8.75V16.25C20 16.5815 19.8683 16.8995 19.6339 17.1339C19.3995 17.3683 19.0815 17.5 18.75 17.5H1.25C0.918479 17.5 0.600537 17.3683 0.366117 17.1339C0.131696 16.8995 0 16.5815 0 16.25V8.75C0 7.42392 0.526784 6.15215 1.46447 5.21447C2.40215 4.27678 3.67392 3.75 5 3.75ZM8.3075 5C8.8401 5.46872 9.26658 6.04568 9.55844 6.69235C9.8503 7.33902 10.0008 8.04052 10 8.75V16.25H18.75V8.75C18.75 7.75544 18.3549 6.80161 17.6517 6.09835C16.9484 5.39509 15.9946 5 15 5H8.3075Z"/><path d="M14.7413 10.625H11.25V9.375H17.5C17.6658 9.375 17.8247 9.44085 17.9419 9.55806C18.0592 9.67527 18.125 9.83424 18.125 10V11.25C18.125 11.4158 18.0592 11.5747 17.9419 11.6919C17.8247 11.8092 17.6658 11.875 17.5 11.875H16.25C16.1679 11.8751 16.0865 11.8591 16.0106 11.8278C15.9347 11.7965 15.8656 11.7505 15.8075 11.6925L14.7413 10.625ZM6.25 8.75C6.25 9.44 5.69 8.75 5 8.75C4.31 8.75 3.75 9.44 3.75 8.75C3.75 8.41848 3.8817 8.10054 4.11612 7.86612C4.35054 7.6317 4.66848 7.5 5 7.5C5.33152 7.5 5.64946 7.6317 5.88388 7.86612C6.1183 8.10054 6.25 8.41848 6.25 8.75Z"/></svg><a href="mailto:bkmart87@gmail.com">bkmart87@gmail.com</a></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5676 1.66006C4.49381 1.56514 4.40066 1.487 4.29435 1.43084C4.18804 1.37469 4.071 1.34179 3.951 1.33434C3.831 1.32689 3.71078 1.34506 3.59835 1.38764C3.48591 1.43023 3.38381 1.49624 3.29885 1.58131L2.00635 2.87506C1.4026 3.48006 1.1801 4.33631 1.44385 5.08756C2.53852 8.19705 4.31922 11.0202 6.65385 13.3476C8.98126 15.6822 11.8044 17.4628 14.9139 18.5576C15.6651 18.8213 16.5214 18.5988 17.1264 17.9951L18.4189 16.7026C18.5039 16.6176 18.5699 16.5155 18.6125 16.4031C18.6551 16.2906 18.6733 16.1704 18.6658 16.0504C18.6584 15.9304 18.6255 15.8134 18.5693 15.7071C18.5132 15.6007 18.435 15.5076 18.3401 15.4338L15.4564 13.1913C15.3549 13.1127 15.237 13.0581 15.1114 13.0316C14.9858 13.0052 14.8559 13.0077 14.7314 13.0388L11.9939 13.7226C11.6285 13.8139 11.2456 13.809 10.8827 13.7085C10.5197 13.608 10.1889 13.4151 9.9226 13.1488L6.8526 10.0776C6.58606 9.81136 6.39301 9.48067 6.29224 9.11769C6.19148 8.75471 6.18643 8.37182 6.2776 8.00631L6.9626 5.26881C6.99373 5.14431 6.99619 5.01436 6.96977 4.88877C6.94335 4.76318 6.88876 4.64523 6.8101 4.54381L4.5676 1.66006ZM2.3551 0.638814C2.57384 0.42 2.83664 0.250227 3.12602 0.140765C3.41541 0.0313037 3.72478 -0.0153405 4.03358 0.00392987C4.34238 0.0232002 4.64354 0.107944 4.91708 0.252534C5.19061 0.397125 5.43026 0.598253 5.6201 0.842564L7.8626 3.72506C8.27385 4.25381 8.41885 4.94256 8.25635 5.59256L7.5726 8.33006C7.53725 8.47185 7.53916 8.62037 7.57814 8.7612C7.61713 8.90203 7.69187 9.03039 7.7951 9.13381L10.8664 12.2051C10.9699 12.3085 11.0985 12.3834 11.2395 12.4224C11.3806 12.4614 11.5294 12.4631 11.6714 12.4276L14.4076 11.7438C14.7284 11.6636 15.0632 11.6574 15.3867 11.7256C15.7102 11.7938 16.014 11.9347 16.2751 12.1376L19.1576 14.3801C20.1939 15.1863 20.2889 16.7176 19.3614 17.6438L18.0689 18.9363C17.1439 19.8613 15.7614 20.2676 14.4726 19.8138C11.1741 18.6532 8.17919 16.7649 5.7101 14.2888C3.23421 11.8201 1.34586 8.82564 0.1851 5.52756C-0.2674 4.24006 0.13885 2.85631 1.06385 1.93131L2.35635 0.638814H2.3551Z"/></svg><a href="tel:+15183396993">518-339-6993</a></li>
+    </ul>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/bethanymartins/" aria-label="LinkedIn"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4.92457 22H0.363401V7.31173H4.92457V22ZM2.64153 5.30811C1.18302 5.30811 0 4.10005 0 2.64153C1.04394e-08 1.94095 0.278303 1.26907 0.773687 0.773687C1.26907 0.278303 1.94095 0 2.64153 0C3.34211 0 4.01399 0.278303 4.50938 0.773687C5.00476 1.26907 5.28306 1.94095 5.28306 2.64153C5.28306 4.10005 4.09956 5.30811 2.64153 5.30811ZM21.9956 22H17.4442V14.8498C17.4442 13.1458 17.4099 10.9605 15.0728 10.9605C12.7014 10.9605 12.338 12.8118 12.338 14.7271V22H7.78169V7.31173H12.1563V9.31534H12.2201C12.829 8.1613 14.3165 6.94341 16.5357 6.94341C21.1519 6.94341 22.0005 9.98321 22.0005 13.9315V22H21.9956Z"/></svg></a>
+      <a href="https://www.mobygames.com/person/284790/bethany-martin/" aria-label="MobyGames"><img src="images/icon-mobygames.webp" alt=""></a>
+      <a href="https://x.com/rhymeswithlich" aria-label="X"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M17.9777 12.8879L28.9057 0.184998H26.3161L16.8273 11.2148L9.24865 0.184998H0.507538L11.968 16.864L0.507538 30.185H3.09728L13.1177 18.5372L21.1213 30.185H29.8625L17.9771 12.8879H17.9777ZM14.4307 17.0109L13.2695 15.3501L4.0304 2.13451H8.00809L15.4642 12.7999L16.6253 14.4608L26.3174 28.3241H22.3397L14.4307 17.0116V17.0109Z"/></svg></a>
+    </div>
     </div>
   </div>
 </section>
