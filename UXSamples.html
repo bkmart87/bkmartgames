@@ -191,7 +191,8 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 .dv .bar b{font-family:var(--display);font-size:1.05rem;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dv .bar a,.dv .bar button{font:700 .92rem/1 var(--body);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
 .dv .bar a:hover,.dv .bar button:hover,.dv .bar a:focus-visible,.dv .bar button:focus-visible{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;outline:none}
-.dv iframe{width:100%;height:100%;border:0;background:#f3f3f3}
+.dv .pages{overflow:auto;background:#e9e9ec;padding:16px;display:grid;gap:14px;justify-items:center;align-content:start;overscroll-behavior:contain}
+.dv .pages img{width:min(820px,100%);height:auto;aspect-ratio:935/1210;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 @media (max-width:620px){.dv{padding:8px}.dv .panel{height:94vh}.dv .bar{padding:8px}.dv .bar .ext{display:none}}
 @media (prefers-reduced-motion:reduce){.dv,.dv.open,.dv .panel{transition:none}}
 </style>
@@ -218,7 +219,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
     <p class="lead">I own game UI end to end, from user flows and specs through art, animation and implementation in Unity and Unreal.</p>
     <p class="sub">14 years on games from Red Dead Redemption 2 to Life is Strange: Double Exposure.</p>
     <div class="btns">
-      <a class="btn a" data-doc="Bethany Martin, UI/UX resume" href="BethanyMartin_Resume_UIUX.pdf">View UI/UX resume</a>
+      <a class="btn a" data-doc="Bethany Martin, UI/UX resume" data-pages="1" href="BethanyMartin_Resume_UIUX.pdf">View UI/UX resume</a>
     </div>
   </div>
 </div>
@@ -422,26 +423,21 @@ footer .wrap{padding-top:18px;padding-bottom:18px}
 <div class="dv" id="dv" role="dialog" aria-modal="true" aria-labelledby="dv-title">
   <div class="panel">
     <div class="bar"><b id="dv-title"></b><a id="dv-dl" download>Download</a><a id="dv-ext" class="ext" target="_blank" rel="noopener">Open in new tab</a><button id="dv-close" type="button" aria-label="Close">&#x2715;</button></div>
-    <iframe id="dv-frame" title="Document viewer" loading="lazy"></iframe>
+    <div class="pages" id="dv-pages" tabindex="-1"></div>
   </div>
 </div>
 <script>
 (function(){
-  var dv=document.getElementById('dv'),fr=document.getElementById('dv-frame'),tl=document.getElementById('dv-title'),dl=document.getElementById('dv-dl'),ext=document.getElementById('dv-ext'),last=null;
-  function embed(h){
-    var m=/^https:\/\/docs\.google\.com\/document\/d\/([\w-]+)/.exec(h);if(m)return 'https://docs.google.com/document/d/'+m[1]+'/preview';
-    m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(h);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';
-    return h;
-  }
+  var dv=document.getElementById('dv'),pg=document.getElementById('dv-pages'),tl=document.getElementById('dv-title'),dl=document.getElementById('dv-dl'),ext=document.getElementById('dv-ext'),last=null;
   function open(a){
-    var src=a.getAttribute('data-href'),h=new URL(src,location.href).href,pdf=/\.pdf$/i.test(src);
-    last=a;tl.textContent=a.getAttribute('data-doc')||'';fr.src=pdf?h+'#view=FitH':embed(h);ext.href=h;
-    dl.hidden=!pdf;if(pdf)dl.href=h;
-    dv.classList.add('open');document.body.style.overflow='hidden';document.getElementById('dv-close').focus();
+    var src=a.getAttribute('data-href'),n=+a.getAttribute('data-pages')||1,b=src.split('/').pop().replace(/\.pdf$/i,''),t=a.getAttribute('data-doc')||'';
+    last=a;tl.textContent=t;ext.href=dl.href=new URL(src,location.href).href;pg.innerHTML='';
+    for(var i=1;i<=n;i++){var im=document.createElement('img');im.src='docs/pages/'+b+'/'+i+'.webp';im.alt=t+', page '+i+' of '+n;if(i>2)im.loading='lazy';pg.appendChild(im);}
+    pg.scrollTop=0;dv.classList.add('open');document.body.style.overflow='hidden';document.getElementById('dv-close').focus();
   }
   function close(){
     dv.classList.remove('open');document.body.style.overflow='';
-    setTimeout(function(){if(!dv.classList.contains('open'))fr.removeAttribute('src');},320);
+    setTimeout(function(){if(!dv.classList.contains('open'))pg.innerHTML='';},320);
     if(last)last.focus();
   }
   [].slice.call(document.querySelectorAll('a[data-doc]')).forEach(function(a){
